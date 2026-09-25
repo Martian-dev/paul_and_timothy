@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Play } from "lucide-react";
 
 export const TESTIMONIAL_VIDEOS = [
-  { id: "K_K6RJXPcb4", name: "Sis. Sezia", role: "Founder, World Revival Seeds" },
+  { id: "K_K6RJXPcb4", name: "Sis. Kezia", role: "Founder, World Revival Seeds" },
   { id: "wgdw9JGcoyc", name: "Richard", role: "Network Administrator" },
   { id: "HTctnx-ONPg", name: "Beniel Phinehas", role: "Student, MBBS" },
   { id: "ODgcXT-bvrk", name: "Dr Helena", role: "Business" },
