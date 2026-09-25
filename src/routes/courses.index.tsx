@@ -86,7 +86,7 @@ const faqs = [
   {
     question: "How long does each module take?",
     answer:
-      "Bible Explosion runs across 14 sessions. Kingdom Shakers runs across 10 sessions, and is designed to be taken one a day, over ten days.",
+      "Both modules are designed to be taken one session per day: Bible Explosion has 14 sessions over 14 days, and Kingdom Shakers has 10 sessions over 10 days.",
   },
   {
     question: "Do I need previous ministry experience?",
