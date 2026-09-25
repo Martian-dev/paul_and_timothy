@@ -98,7 +98,7 @@ function ContactPage() {
                   Share your details and our team will be in touch soon.
                 </h3>
                 
-                <form className="space-y-6" onSubmit={(e) => { e.preventDefault(); alert('Message sent!'); }}>
+                <form className="space-y-6" onSubmit={(e) => { e.preventDefault(); alert('Thank you for reaching out to us! Your message has been received. Our team will be in touch with you within 3 working days. We look forward to connecting with you.'); }}>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                       <label htmlFor="firstName" className="sr-only">First Name</label>
