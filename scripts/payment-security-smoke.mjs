@@ -67,7 +67,6 @@ await createRazorpayOrder({
   registrationId: "registration-smoke",
   paymentAttemptId: "attempt-smoke",
 });
-globalThis.fetch = originalFetch;
 assert.equal(orderRequestBody.capture, undefined);
 assert.equal(orderRequestBody.partial_payment, false);
 assert.deepEqual(orderRequestBody.notes, {
@@ -75,9 +74,26 @@ assert.deepEqual(orderRequestBody.notes, {
   payment_attempt_id: "attempt-smoke",
 });
 
+await createRazorpayOrder({
+  amount: 10000,
+  currency: "INR",
+  receipt: "PTTC-GIVE-smoke",
+  partnershipSubmissionId: "partnership-smoke",
+  paymentAttemptId: "giving-attempt-smoke",
+});
+assert.deepEqual(orderRequestBody.notes, {
+  partnership_submission_id: "partnership-smoke",
+  payment_attempt_id: "giving-attempt-smoke",
+});
+globalThis.fetch = originalFetch;
+
 const viteConfig = fs.readFileSync("vite.config.ts", "utf8");
 const vercelConfig = JSON.parse(fs.readFileSync("vercel.json", "utf8"));
-assert.equal(vercelConfig.framework, "tanstack-start", "Vercel must build this as a TanStack Start app");
+assert.equal(
+  vercelConfig.framework,
+  "tanstack-start",
+  "Vercel must build this as a TanStack Start app",
+);
 assert.match(viteConfig, /experimental: \{ tasks: true \}/, "Nitro tasks must be enabled");
 assert.match(
   viteConfig,
@@ -86,7 +102,7 @@ assert.match(
 );
 assert.match(
   viteConfig,
-  /scheduledTasks: \{[\s\S]*"0 3 \* \* \*": \["razorpay:reconcile"\]/,
+  /scheduledTasks: \{[\s\S]*"0 3 \* \* \*": \[[\s\S]*"razorpay:reconcile"/,
   "the reconciliation fallback must stay within Vercel Hobby's once-daily cron limit",
 );
 

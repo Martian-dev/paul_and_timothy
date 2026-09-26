@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { auth, clerkClient } from "@clerk/tanstack-react-start/server";
 import { z } from "zod";
 import { getDb } from "@/db/client";
+import { syncGoogleSheetsEntityBestEffort } from "@/lib/google-sheets-sync";
 import { upsertAppUser } from "@/lib/user-sync";
 
 type DatabaseRow = Record<string, unknown>;
@@ -314,6 +315,7 @@ export const saveRegistrationDraft = createServerFn({ method: "POST" })
 
     const row = rows[0];
     if (!row?.id) throw new Error("REGISTRATION_FAILED");
+    await syncGoogleSheetsEntityBestEffort("event_registration", row.id as string);
     return {
       registrationId: row.id as string,
       registrationStatus: row.registration_status as ExistingRegistration["registrationStatus"],
@@ -792,6 +794,9 @@ async function applyPaymentState(input: {
     LIMIT 1
   `) as unknown as DatabaseRow[];
   const row = rows[0];
+  if (row?.registration_id) {
+    await syncGoogleSheetsEntityBestEffort("event_registration", row.registration_id as string);
+  }
   return {
     registrationId: row?.registration_id as string,
     paymentAttemptId: row?.payment_attempt_id as string,
@@ -1206,7 +1211,12 @@ export async function processRazorpayPaymentEvent(input: {
     LIMIT 1
   `) as unknown as DatabaseRow[];
   const attempt = rows[0];
-  if (!attempt) throw new Error("WEBHOOK_UNKNOWN_ORDER");
+  if (!attempt) {
+    const { processPartnerPaymentEvent } = await import("@/lib/partnership-payments");
+    const partnerResult = await processPartnerPaymentEvent(input);
+    if (partnerResult) return partnerResult;
+    throw new Error("WEBHOOK_UNKNOWN_ORDER");
+  }
 
   if (!input.eventType.startsWith("refund.")) {
     const amount = Number(payment.amount ?? 0);

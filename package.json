@@ -9,11 +9,13 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
-    "test": "npm run test:auth-flow && npm run test:assessment-state && npm run test:payments",
+    "test": "npm run test:auth-flow && npm run test:assessment-state && npm run test:payments && npm run test:forms-sheets",
     "test:auth-flow": "node --experimental-strip-types scripts/auth-redirect-smoke.mjs",
     "test:assessment-state": "node --experimental-strip-types scripts/assessment-state-smoke.mjs",
     "test:payments": "node --experimental-strip-types scripts/payment-security-smoke.mjs",
+    "test:forms-sheets": "node --experimental-strip-types scripts/forms-sheets-smoke.mjs",
     "db:migrate": "node scripts/migrate.mjs",
+    "sheets:init": "node --experimental-strip-types scripts/init-google-sheets.mjs",
     "format": "prettier --write ."
   },
   "dependencies": {

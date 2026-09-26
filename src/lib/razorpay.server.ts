@@ -110,8 +110,9 @@ export async function createRazorpayOrder(input: {
   amount: number;
   currency: string;
   receipt: string;
-  registrationId: string;
   paymentAttemptId: string;
+  registrationId?: string;
+  partnershipSubmissionId?: string;
 }) {
   return razorpayRequest<RazorpayOrder>("/orders", {
     method: "POST",
@@ -121,7 +122,10 @@ export async function createRazorpayOrder(input: {
       receipt: input.receipt,
       partial_payment: false,
       notes: {
-        registration_id: input.registrationId,
+        ...(input.registrationId ? { registration_id: input.registrationId } : {}),
+        ...(input.partnershipSubmissionId
+          ? { partnership_submission_id: input.partnershipSubmissionId }
+          : {}),
         payment_attempt_id: input.paymentAttemptId,
       },
     }),

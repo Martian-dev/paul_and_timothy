@@ -13,13 +13,22 @@ export async function handleReconcile(request: Request) {
   if (!authorized(request)) return new Response("Unauthorized", { status: 401 });
   const sql = getDb();
   const attempts = (await sql`
-    SELECT id, razorpay_order_id, razorpay_payment_id, status,
-           receipt, amount_minor, currency, updated_at, created_at
-    FROM event_payment_attempts
-    WHERE status IN ('creating', 'failed', 'created', 'authorized', 'captured', 'refund_pending', 'refund_failed', 'disputed')
+    SELECT *
+    FROM (
+      SELECT 'event' AS payment_kind, id, razorpay_order_id, razorpay_payment_id, status,
+             receipt, amount_minor, currency, updated_at, created_at
+      FROM event_payment_attempts
+      WHERE status IN ('creating', 'failed', 'created', 'authorized', 'captured', 'refund_pending', 'refund_failed', 'disputed')
+      UNION ALL
+      SELECT 'partnership' AS payment_kind, id, razorpay_order_id, razorpay_payment_id, status,
+             receipt, amount_minor, currency, updated_at, created_at
+      FROM partnership_payment_attempts
+      WHERE status IN ('creating', 'failed', 'created', 'authorized', 'captured', 'refund_pending', 'refund_failed', 'disputed')
+    ) AS payment_attempts
     ORDER BY COALESCE(updated_at, created_at) ASC, created_at ASC
     LIMIT ${MAX_ATTEMPTS_PER_RUN}
   `) as unknown as Array<{
+    payment_kind: "event" | "partnership";
     id: string;
     razorpay_order_id: string | null;
     razorpay_payment_id: string | null;
@@ -72,11 +81,19 @@ export async function handleReconcile(request: Request) {
         );
         const recoveredOrder = matchingOrders[0];
         if (recoveredOrder) {
-          await sql`
-            UPDATE event_payment_attempts
-            SET razorpay_order_id = ${recoveredOrder.id}, status = 'created', updated_at = NOW()
-            WHERE id = ${attempt.id} AND razorpay_order_id IS NULL
-          `;
+          if (attempt.payment_kind === "event") {
+            await sql`
+              UPDATE event_payment_attempts
+              SET razorpay_order_id = ${recoveredOrder.id}, status = 'created', updated_at = NOW()
+              WHERE id = ${attempt.id} AND razorpay_order_id IS NULL
+            `;
+          } else {
+            await sql`
+              UPDATE partnership_payment_attempts
+              SET razorpay_order_id = ${recoveredOrder.id}, status = 'created', updated_at = NOW()
+              WHERE id = ${attempt.id} AND razorpay_order_id IS NULL
+            `;
+          }
           orderId = recoveredOrder.id;
         }
       }
@@ -158,11 +175,19 @@ export async function handleReconcile(request: Request) {
     // captured attempts cannot starve newer/unresolved attempts. Rows
     // that failed remain old and are retried promptly on the next run.
     if (!attemptFailed) {
-      await sql`
-        UPDATE event_payment_attempts
-        SET updated_at = NOW()
-        WHERE id = ${attempt.id}
-      `;
+      if (attempt.payment_kind === "event") {
+        await sql`
+          UPDATE event_payment_attempts
+          SET updated_at = NOW()
+          WHERE id = ${attempt.id}
+        `;
+      } else {
+        await sql`
+          UPDATE partnership_payment_attempts
+          SET updated_at = NOW()
+          WHERE id = ${attempt.id}
+        `;
+      }
     }
   }
 

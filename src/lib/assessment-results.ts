@@ -3,6 +3,7 @@ import { auth } from "@clerk/tanstack-react-start/server";
 import { z } from "zod";
 import { getDb } from "@/db/client";
 import { upsertAppUser } from "@/lib/user-sync";
+import { syncGoogleSheetsEntityBestEffort } from "@/lib/google-sheets-sync";
 
 export const assessmentTypes = ["ministry_calling", "spiritual_gifts", "apest"] as const;
 export type AssessmentType = (typeof assessmentTypes)[number];
@@ -35,6 +36,8 @@ export const saveAssessmentResult = createServerFn({ method: "POST" })
     if (!assessmentResultId) {
       throw new Error("ASSESSMENT_RESULT_SAVE_FAILED");
     }
+
+    await syncGoogleSheetsEntityBestEffort("assessment_result", assessmentResultId);
 
     return { assessmentResultId };
   });

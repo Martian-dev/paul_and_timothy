@@ -35,9 +35,13 @@ export default defineConfig({
         handler: join(process.cwd(), "src/tasks/razorpay-reconcile.ts"),
         description: "Reconcile unresolved Razorpay payment attempts",
       },
+      "google-sheets:sync": {
+        handler: join(process.cwd(), "src/tasks/google-sheets-sync.ts"),
+        description: "Retry pending Google Sheets admin-view updates",
+      },
     },
     scheduledTasks: {
-      "0 3 * * *": ["razorpay:reconcile"],
+      "0 3 * * *": ["razorpay:reconcile", "google-sheets:sync"],
     },
   },
 });

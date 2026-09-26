@@ -76,6 +76,32 @@ Run database migrations after pulling the payment changes:
 npm run db:migrate
 ```
 
+## Google Sheets admin view
+
+Form submissions remain safely stored in Postgres and are mirrored to one
+Google Sheets workbook for day-to-day administration. Configure these
+server-side variables locally and in production:
+
+```bash
+GOOGLE_SHEETS_SPREADSHEET_ID=...
+GOOGLE_SERVICE_ACCOUNT_EMAIL=...@....iam.gserviceaccount.com
+GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
+```
+
+Enable the Google Sheets API and share only the target workbook with the
+service-account email as an editor. Initialize or repair the expected tabs and
+headers without overwriting existing rows:
+
+```bash
+npm run sheets:init
+```
+
+New writes attempt to update Sheets immediately. Failures remain in
+`google_sheets_sync_queue` and are retried by the daily Nitro task. Spreadsheet
+columns intended for staff workflow (`status`, `assigned_to`, and
+`admin_notes`) are not overwritten when application-owned values are updated.
+Payment credentials, signatures, and raw webhook payloads are never exported.
+
 ## Built with
 
 - TanStack Start
