@@ -3,6 +3,12 @@ import "@tanstack/react-start/server-only";
 import { getDb } from "@/db/client";
 import { createGoogleSheetsApiClient } from "@/lib/google-sheets-client";
 import {
+  formatAssessmentForSheet,
+  formatCountryForSheet,
+  formatDateForSheet,
+  formatEventQuestionnaireForSheet,
+} from "@/lib/google-sheets-humanize";
+import {
   createSheetAppendValues,
   GOOGLE_SHEET_TABS,
   type GoogleSheetTabKey,
@@ -65,28 +71,20 @@ function sheetRange(tab: string, range: string) {
   return encodeURIComponent(`'${tab.replace(/'/g, "''")}'!${range}`);
 }
 
-function jsonCell(value: unknown) {
-  return safeSheetCell(JSON.stringify(value ?? {}));
-}
-
-function dateCell(value: unknown) {
-  if (!value) return "";
-  const date = value instanceof Date ? value : new Date(String(value));
-  return Number.isNaN(date.getTime()) ? safeSheetCell(value) : date.toISOString();
-}
-
 function amountInMajorUnits(value: unknown) {
   const amount = Number(value ?? 0);
   return Number.isFinite(amount) ? amount / 100 : 0;
 }
 
-function resultSummary(value: unknown) {
-  if (!value || typeof value !== "object") return safeSheetCell(value);
-  const summary = Object.entries(value as Record<string, unknown>)
-    .filter(([, item]) => ["string", "number", "boolean"].includes(typeof item))
-    .map(([key, item]) => `${key}: ${String(item)}`)
-    .join(" | ");
-  return safeSheetCell(summary || JSON.stringify(value));
+function humanizeCode(value: unknown) {
+  if (typeof value !== "string" || !value) return "";
+  return value.replaceAll("_", " ").replace(/^./, (character) => character.toUpperCase());
+}
+
+function yesNo(value: unknown) {
+  if (value === true) return "Yes";
+  if (value === false) return "No";
+  return "";
 }
 
 async function loadSheetRow(entityType: GoogleSheetsEntityType, entityId: string) {
@@ -104,17 +102,19 @@ async function loadSheetRow(entityType: GoogleSheetsEntityType, entityId: string
     if (!row) return null;
     const managed = [
       row.id,
-      dateCell(row.created_at),
+      formatDateForSheet(row.created_at),
       row.first_name,
       row.last_name,
       row.mobile,
       row.email,
-      row.country,
+      formatCountryForSheet(row.country),
       row.city,
-      row.enquiry_type,
+      humanizeCode(row.enquiry_type),
       row.message,
     ].map(safeSheetCell);
-    return buildSheetRow("contactEnquiries", String(row.id), managed, [safeSheetCell(row.status)]);
+    return buildSheetRow("contactEnquiries", String(row.id), managed, [
+      safeSheetCell(humanizeCode(row.status)),
+    ]);
   }
 
   if (entityType === "partnership_submission") {
@@ -129,17 +129,19 @@ async function loadSheetRow(entityType: GoogleSheetsEntityType, entityId: string
     if (!row) return null;
     const managed = [
       row.id,
-      dateCell(row.created_at),
+      formatDateForSheet(row.created_at),
       row.full_name,
       row.email,
       row.phone,
-      row.interest,
+      humanizeCode(row.interest),
       row.message,
-      row.wants_to_give,
+      yesNo(row.wants_to_give),
       row.intended_amount_minor ? amountInMajorUnits(row.intended_amount_minor) : "",
-      row.payment_status,
+      humanizeCode(row.payment_status),
     ].map(safeSheetCell);
-    return buildSheetRow("partnerships", String(row.id), managed, [safeSheetCell(row.status)]);
+    return buildSheetRow("partnerships", String(row.id), managed, [
+      safeSheetCell(humanizeCode(row.status)),
+    ]);
   }
 
   if (entityType === "partnership_contribution") {
@@ -159,17 +161,17 @@ async function loadSheetRow(entityType: GoogleSheetsEntityType, entityId: string
     const managed = [
       row.id,
       row.submission_id,
-      dateCell(row.captured_at),
+      formatDateForSheet(row.captured_at),
       row.full_name,
       row.email,
       row.phone,
       amountInMajorUnits(row.amount_minor),
       row.currency,
-      row.status,
+      humanizeCode(row.status),
       row.razorpay_order_id,
       row.razorpay_payment_id,
       row.receipt_number,
-      row.razorpay_refund_id ? row.status : "",
+      row.razorpay_refund_id ? humanizeCode(row.status) : "",
     ].map(safeSheetCell);
     return buildSheetRow("contributions", String(row.id), managed);
   }
@@ -200,18 +202,18 @@ async function loadSheetRow(entityType: GoogleSheetsEntityType, entityId: string
     if (!row) return null;
     const managed = [
       row.id,
-      dateCell(row.created_at),
-      dateCell(row.updated_at),
+      formatDateForSheet(row.created_at),
+      formatDateForSheet(row.updated_at),
       row.slug,
       row.title,
       row.full_name,
       row.email,
       row.phone,
-      jsonCell(row.additional_questions),
-      row.registration_status,
+      formatEventQuestionnaireForSheet(row.slug, row.additional_questions),
+      humanizeCode(row.registration_status),
       amountInMajorUnits(row.paid_amount_minor ?? row.event_amount_minor),
       row.paid_currency ?? row.event_currency,
-      row.payment_status,
+      humanizeCode(row.payment_status),
       row.receipt_number,
     ].map(safeSheetCell);
     return buildSheetRow("eventRegistrations", String(row.id), managed);
@@ -229,15 +231,16 @@ async function loadSheetRow(entityType: GoogleSheetsEntityType, entityId: string
     const row = rows[0];
     if (!row) return null;
     const fullName = [row.first_name, row.last_name].filter(Boolean).join(" ");
+    const report = formatAssessmentForSheet(String(row.assessment_type), row.answers, row.result);
     const managed = [
       row.id,
-      dateCell(row.completed_at),
-      row.assessment_type,
+      formatDateForSheet(row.completed_at),
+      report.assessmentName,
       fullName,
       row.email,
-      resultSummary(row.result),
-      jsonCell(row.answers),
-      jsonCell(row.result),
+      report.mainResult,
+      report.scoreSummary,
+      report.responseSummary,
     ].map(safeSheetCell);
     return buildSheetRow("assessments", String(row.id), managed);
   }
@@ -253,16 +256,18 @@ async function loadSheetRow(entityType: GoogleSheetsEntityType, entityId: string
   if (!row) return null;
   const managed = [
     row.id,
-    dateCell(row.created_at),
-    row.feedback_type,
-    row.related_item,
+    formatDateForSheet(row.created_at),
+    humanizeCode(row.feedback_type),
+    humanizeCode(row.related_item),
     row.full_name,
     row.email,
     row.rating,
     row.feedback,
-    row.permission_to_contact,
+    yesNo(row.permission_to_contact),
   ].map(safeSheetCell);
-  return buildSheetRow("feedback", String(row.id), managed, [safeSheetCell(row.status)]);
+  return buildSheetRow("feedback", String(row.id), managed, [
+    safeSheetCell(humanizeCode(row.status)),
+  ]);
 }
 
 async function upsertSheetRow(row: SheetRow) {

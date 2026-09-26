@@ -65,7 +65,12 @@ for (const tab of tabs) {
   const values = await googleRequest(
     `spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${range}`,
   );
-  if (!values.values?.[0]?.some((value) => String(value).trim() !== "")) {
+  const existingHeaders = values.values?.[0] ?? [];
+  const expectedHeaders = [...tab.headers];
+  const headersMatch =
+    existingHeaders.length === expectedHeaders.length &&
+    existingHeaders.every((value, index) => String(value) === expectedHeaders[index]);
+  if (!headersMatch) {
     headerWrites.push({ range: `'${tab.title.replace(/'/g, "''")}'!A1`, values: [tab.headers] });
   }
 }
@@ -116,6 +121,49 @@ await googleRequest(`spreadsheets/${encodeURIComponent(spreadsheetId)}:batchUpda
             fields: "pixelSize",
           },
         },
+        ...tab.hiddenColumnIndexes.map((columnIndex) => ({
+          updateDimensionProperties: {
+            range: {
+              sheetId,
+              dimension: "COLUMNS",
+              startIndex: columnIndex,
+              endIndex: columnIndex + 1,
+            },
+            properties: { hiddenByUser: true },
+            fields: "hiddenByUser",
+          },
+        })),
+        ...tab.wrappedColumnIndexes.flatMap((columnIndex) => [
+          {
+            repeatCell: {
+              range: {
+                sheetId,
+                startRowIndex: 1,
+                startColumnIndex: columnIndex,
+                endColumnIndex: columnIndex + 1,
+              },
+              cell: {
+                userEnteredFormat: {
+                  verticalAlignment: "TOP",
+                  wrapStrategy: "WRAP",
+                },
+              },
+              fields: "userEnteredFormat(verticalAlignment,wrapStrategy)",
+            },
+          },
+          {
+            updateDimensionProperties: {
+              range: {
+                sheetId,
+                dimension: "COLUMNS",
+                startIndex: columnIndex,
+                endIndex: columnIndex + 1,
+              },
+              properties: { pixelSize: 420 },
+              fields: "pixelSize",
+            },
+          },
+        ]),
       ];
     }),
   }),

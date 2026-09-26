@@ -5,6 +5,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Baby, Crown, HeartHandshake, RotateCcw, Sparkles, Users } from "lucide-react";
 import { AssessmentResultGate } from "@/components/AssessmentResultGate";
 import {
+  MINISTRY_CALLING_SCALE,
+  MINISTRY_CALLING_SECTIONS,
+  ministryCallingBandFor,
+} from "@/data/assessment-questionnaires";
+import {
   clearPendingAssessment,
   readAssessmentResumeFromUrl,
   readPendingAssessment,
@@ -33,133 +38,28 @@ export const Route = createFileRoute("/ministry-calling")({
   component: AssessmentPage,
 });
 
-type SectionDef = {
-  key: string;
-  letter: string;
-  title: string;
-  subtitle: string;
-  icon: typeof Users;
-  questions: string[];
+type MinistrySectionKey = (typeof MINISTRY_CALLING_SECTIONS)[number]["key"];
+
+const SECTION_ICONS: Record<MinistrySectionKey, typeof Users> = {
+  children: Baby,
+  teenagers: Sparkles,
+  youth: Users,
+  women: HeartHandshake,
+  men: Users,
+  couples: HeartHandshake,
+  seniors: Crown,
 };
 
-const SECTIONS: SectionDef[] = [
-  {
-    key: "children",
-    letter: "A",
-    title: "Children",
-    subtitle: "0–12 Years",
-    icon: Baby,
-    questions: [
-      "I naturally enjoy spending time with children and helping them learn and grow.",
-      "When I hear about children who are neglected, abused, poor, or unreached, I feel deeply burdened.",
-      "Teaching children about Jesus and helping them become lifelong followers of Christ excites me.",
-    ],
-  },
-  {
-    key: "teenagers",
-    letter: "B",
-    title: "Teenagers",
-    subtitle: "13–19 Years",
-    icon: Sparkles,
-    questions: [
-      "I enjoy listening to teenagers and helping them navigate the challenges of adolescence.",
-      "I feel burdened for teenagers struggling with identity, peer pressure, addiction, emotional pain, or broken families.",
-      "I desire to mentor teenagers and help them become committed followers and leaders for Christ.",
-    ],
-  },
-  {
-    key: "youth",
-    letter: "C",
-    title: "Youth",
-    subtitle: "20–35 Years",
-    icon: Users,
-    questions: [
-      "I enjoy mentoring young adults as they make important decisions about career, relationships, and purpose.",
-      "I feel burdened for young adults who are searching for purpose, direction, or freedom from life's struggles.",
-      "I desire to equip young adults to become spiritually mature disciples and leaders.",
-    ],
-  },
-  {
-    key: "women",
-    letter: "D",
-    title: "Women",
-    subtitle: "Ministry to women",
-    icon: HeartHandshake,
-    questions: [
-      "I have a deep compassion for women facing emotional, family, social, or spiritual challenges.",
-      "I enjoy encouraging, mentoring, and helping women grow in Christ.",
-      "I desire to see women healed, empowered, and equipped to fulfill God's purpose.",
-    ],
-  },
-  {
-    key: "men",
-    letter: "E",
-    title: "Men",
-    subtitle: "Ministry to men",
-    icon: Users,
-    questions: [
-      "I enjoy encouraging and mentoring men to become godly leaders in their homes, workplaces, and churches.",
-      "I feel burdened for men who are struggling with addiction, brokenness, loneliness, or spiritual weakness.",
-      "I desire to help men grow into mature disciples who influence others for Christ.",
-    ],
-  },
-  {
-    key: "couples",
-    letter: "F",
-    title: "Married Couples",
-    subtitle: "Marriage & family",
-    icon: HeartHandshake,
-    questions: [
-      "I enjoy helping husbands and wives build healthy, Christ-centered marriages.",
-      "I feel burdened when I see marriages hurting because of conflict, poor communication, or family challenges.",
-      "I desire to strengthen families by equipping couples with biblical principles for marriage and parenting.",
-    ],
-  },
-  {
-    key: "seniors",
-    letter: "G",
-    title: "Senior Citizens",
-    subtitle: "Honouring the elders",
-    icon: Crown,
-    questions: [
-      "I enjoy spending time with senior citizens, listening to their stories, and encouraging them.",
-      "I feel burdened for elderly people who are lonely, neglected, grieving, or spiritually searching.",
-      "I desire to help senior citizens continue growing in Christ and finish their race faithfully.",
-    ],
-  },
-];
+const SECTIONS = MINISTRY_CALLING_SECTIONS.map((section) => ({
+  ...section,
+  icon: SECTION_ICONS[section.key],
+}));
 
-const SCALE = [
-  { value: 1, label: "Strongly Disagree" },
-  { value: 2, label: "Disagree" },
-  { value: 3, label: "Neutral" },
-  { value: 4, label: "Agree" },
-  { value: 5, label: "Strongly Agree" },
-];
+const SCALE = MINISTRY_CALLING_SCALE;
 
 const TOTAL_QUESTIONS = SECTIONS.length * 3;
 
-function interpret(score: number) {
-  if (score >= 13)
-    return {
-      label: "Very Strong Calling",
-      note: "This people group may be your primary ministry assignment.",
-    };
-  if (score >= 10)
-    return {
-      label: "Strong Interest",
-      note: "You have significant passion and potential to serve this group.",
-    };
-  if (score >= 7)
-    return {
-      label: "Moderate Interest",
-      note: "You may enjoy serving this group occasionally or alongside another ministry.",
-    };
-  return {
-    label: "Not a Primary Focus",
-    note: "This may not be your primary ministry focus at this time.",
-  };
-}
+const interpret = ministryCallingBandFor;
 
 function AssessmentPage() {
   const [answers, setAnswers] = useState<Record<string, number>>({});

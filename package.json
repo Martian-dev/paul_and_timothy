@@ -13,7 +13,7 @@
     "test:auth-flow": "node --experimental-strip-types scripts/auth-redirect-smoke.mjs",
     "test:assessment-state": "node --experimental-strip-types scripts/assessment-state-smoke.mjs",
     "test:payments": "node --experimental-strip-types scripts/payment-security-smoke.mjs",
-    "test:forms-sheets": "node --experimental-strip-types scripts/forms-sheets-smoke.mjs",
+    "test:forms-sheets": "node --experimental-strip-types scripts/forms-sheets-smoke.mjs && node --experimental-strip-types scripts/google-sheets-humanize.test.mjs",
     "db:migrate": "node scripts/migrate.mjs",
     "sheets:init": "node --experimental-strip-types scripts/init-google-sheets.mjs",
     "format": "prettier --write ."

@@ -4,6 +4,11 @@ import { useEffect, useState, useMemo } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { AssessmentResultGate } from "@/components/AssessmentResultGate";
 import {
+  APEST_FINAL_QUESTION,
+  APEST_QUESTIONS as QUESTIONS,
+  APEST_SCALE,
+} from "@/data/assessment-questionnaires";
+import {
   clearPendingAssessment,
   readAssessmentResumeFromUrl,
   readPendingAssessment,
@@ -22,29 +27,6 @@ export const Route = createFileRoute("/apest-assessment")({
   }),
   component: ApestAssessment,
 });
-
-const QUESTIONS = [
-  "You often find yourself starting new initiatives or organisations from scratch.",
-  "When you see injustice or moral compromise, you feel compelled to speak up immediately.",
-  "You naturally look for opportunities to share your beliefs and convictions with others.",
-  "People often seek you out for emotional support and guidance.",
-  "You enjoy breaking down complex concepts into understandable parts.",
-  "You're energised by creating systems and structures that others can build upon.",
-  "You have a strong sense of what needs to change in organisations or communities.",
-  "You find it easy to adapt your communication style to connect with different audiences.",
-  "You're deeply concerned about the personal growth and well-being of others.",
-  "You love researching and discovering new insights about familiar topics.",
-  "You're comfortable challenging traditional ways of doing things to pioneer new approaches.",
-  "You can often sense underlying problems before they become apparent to others.",
-  "You're energised by helping others discover and embrace new ideas or beliefs.",
-  "You naturally create environments where people feel safe and accepted.",
-  "You find fulfilment in helping others develop their understanding and skills.",
-  "You see opportunities and possibilities where others see obstacles.",
-  "You feel a strong responsibility to speak truth, even when it's uncomfortable.",
-  "You're good at persuading others and building enthusiasm for ideas or causes.",
-  "You're patient with people's growth process and celebrate small victories.",
-  "You have a gift for making complex information accessible and practical.",
-];
 
 const ROLES = ["Apostle", "Prophet", "Evangelist", "Shepherd", "Teacher"];
 
@@ -201,17 +183,13 @@ function ApestAssessment() {
                     <span className="mr-2 text-teal-deep font-semibold">{idx + 1}.</span> {q}
                   </p>
                   <div className="mt-5 grid grid-cols-3 gap-3">
-                    {[
-                      { label: "Not at all", val: 0 },
-                      { label: "Somewhat", val: 1 },
-                      { label: "In every way", val: 2 },
-                    ].map((opt) => {
-                      const isSelected = answers[idx] === opt.val;
+                    {APEST_SCALE.map((opt) => {
+                      const isSelected = answers[idx] === opt.value;
                       return (
                         <button
                           key={opt.label}
                           type="button"
-                          onClick={() => handleAnswer(idx, opt.val)}
+                          onClick={() => handleAnswer(idx, opt.value)}
                           className={`rounded-xl border px-3 py-2.5 text-xs font-semibold transition-all ${
                             isSelected
                               ? "border-teal-deep bg-teal/10 text-teal-deep shadow-sm"
@@ -229,7 +207,7 @@ function ApestAssessment() {
               <div className="rounded-2xl border border-border/60 bg-card p-6 shadow-sm">
                 <p className="text-[15px] font-medium text-primary">
                   <span className="mr-2 text-teal-deep font-semibold">21.</span>
-                  In a group setting, which role do you naturally gravitate toward?
+                  {APEST_FINAL_QUESTION}
                 </p>
                 <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
                   {ROLES.map((role) => {

@@ -101,6 +101,10 @@ New writes attempt to update Sheets immediately. Failures remain in
 columns intended for staff workflow (`status`, `assigned_to`, and
 `admin_notes`) are not overwritten when application-owned values are updated.
 Payment credentials, signatures, and raw webhook payloads are never exported.
+Assessment and event-questionnaire data is rendered as labelled, wrapped text
+with friendly answer names and score summaries; raw JSON is retained only in
+Postgres. Technical record identifiers are hidden in the workbook but remain
+available to the sync process.
 
 ## Built with
 

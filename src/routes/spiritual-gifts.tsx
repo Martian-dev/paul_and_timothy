@@ -4,6 +4,11 @@ import { useEffect, useState, useMemo } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { AssessmentResultGate } from "@/components/AssessmentResultGate";
 import {
+  TYPE_OF_CALL_QUESTIONS as QUESTIONS,
+  TYPE_OF_CALL_SCALE,
+  typeOfCallBandFor,
+} from "@/data/assessment-questionnaires";
+import {
   clearPendingAssessment,
   readAssessmentResumeFromUrl,
   readPendingAssessment,
@@ -24,28 +29,7 @@ export const Route = createFileRoute("/spiritual-gifts")({
   component: TypeOfCallAssessment,
 });
 
-const QUESTIONS = [
-  "I desire to use my everyday occupation, family responsibilities, relationships, and available time to serve God.",
-  "I have a strong and persistent conviction that God is calling me to make Christian ministry my primary vocation.",
-  "I see my workplace or profession as an opportunity to demonstrate Christ and influence people for the Gospel.",
-  "I experience joy and fulfilment when serving God through hospitality, encouragement, relationships, practical service, or caring for others.",
-  "I am willing to surrender my career plans, ambitions, and personal goals if God clearly calls me into full-time ministry.",
-  "I desire to remain in or pursue a profession while intentionally using it as a platform for Christian ministry.",
-  "I believe I can faithfully serve God alongside my present occupation, studies, family, or other regular responsibilities.",
-  "I feel that God is placing a deep & continuing burden to preach, teach, evangelise, disciple, shepherd, or serve for a people who live far off.",
-  "I can support myself financially through my profession while also actively engaging in Christian ministry.",
-  "I see my daily responsibilities as opportunities to represent Christ rather than as separate from my Christian service.",
-  "I am willing to make significant sacrifices, including financial or lifestyle changes, even to resign my job to obey God's call to ministry.",
-  "My professional skills and workplace relationships give me regular opportunities to reach people who may not ordinarily attend church.",
-];
-
-const SCALE = [
-  { label: "Not at all true of me", val: 1 },
-  { label: "Slightly true of me", val: 2 },
-  { label: "Sometimes true / Unsure", val: 3 },
-  { label: "Mostly true of me", val: 4 },
-  { label: "Very true of me", val: 5 },
-];
+const SCALE = TYPE_OF_CALL_SCALE;
 
 const CALLS = ["Part-Time Call", "Full-Time Call", "Tentmakers' Call"] as const;
 type Call = (typeof CALLS)[number];
@@ -65,27 +49,7 @@ const DESCRIPTIONS: Record<Call, string> = {
     "A tentmaker's call refers to a form of bi-vocational ministry, where a person works in a profession or trade to financially support themselves while also engaging in Christian ministry. Workplaces can be mission fields: Christian professionals engage with people who may not attend church, demonstrating Christ's character and sharing the Gospel naturally. Your profession itself can become a platform for ministry. Biblical example: the Apostle Paul, who worked as a tentmaker while preaching the Gospel (Acts 18:2–4; 20:33–35; Colossians 3:17).",
 };
 
-function bandFor(score: number): { label: string; text: string } {
-  if (score >= 16)
-    return {
-      label: "Strong Indication",
-      text: "Your responses show a strong indication toward this type of calling. Continue seeking God through prayer, Scripture, wise counsel, and practical opportunities to serve.",
-    };
-  if (score >= 11)
-    return {
-      label: "Possible Indication",
-      text: "Your responses show some evidence of this type of calling. Spend more time discerning your gifts, desires, opportunities, and God's direction.",
-    };
-  if (score >= 6)
-    return {
-      label: "Limited Indication",
-      text: "Some aspects of this calling may be present, but your responses currently show limited evidence that this is your primary calling.",
-    };
-  return {
-    label: "Little Indication",
-    text: "Your responses show little indication toward this type of calling at this stage. This does not mean God cannot lead you differently in the future.",
-  };
-}
+const bandFor = typeOfCallBandFor;
 
 function TypeOfCallAssessment() {
   const [step, setStep] = useState<1 | 3>(1);
@@ -212,12 +176,12 @@ function TypeOfCallAssessment() {
                   </p>
                   <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
                     {SCALE.map((opt) => {
-                      const isSelected = answers[idx] === opt.val;
+                      const isSelected = answers[idx] === opt.value;
                       return (
                         <button
-                          key={opt.val}
+                          key={opt.value}
                           type="button"
-                          onClick={() => handleAnswer(idx, opt.val)}
+                          onClick={() => handleAnswer(idx, opt.value)}
                           className={`rounded-xl border px-3 py-2.5 text-xs font-semibold transition-all ${
                             isSelected
                               ? "border-teal-deep bg-teal/10 text-teal-deep shadow-sm"
