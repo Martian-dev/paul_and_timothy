@@ -1,19 +1,19 @@
 import "@tanstack/react-start/server-only";
 
-import { getDb } from "@/db/client";
-import { createGoogleSheetsApiClient } from "@/lib/google-sheets-client";
+import { getDb } from "../db/client.ts";
+import { createGoogleSheetsApiClient } from "./google-sheets-client.ts";
 import {
   formatAssessmentForSheet,
   formatCountryForSheet,
   formatDateForSheet,
   formatEventQuestionnaireForSheet,
-} from "@/lib/google-sheets-humanize";
+} from "./google-sheets-humanize.ts";
 import {
   createSheetAppendValues,
   GOOGLE_SHEET_TABS,
   type GoogleSheetTabKey,
-} from "@/lib/google-sheets-schema";
-import { safeSheetCell, sheetColumnName } from "@/lib/google-sheets-values";
+} from "./google-sheets-schema.ts";
+import { safeSheetCell, sheetColumnName } from "./google-sheets-values.ts";
 
 export type GoogleSheetsEntityType =
   | "contact_enquiry"
@@ -386,4 +386,26 @@ export async function flushGoogleSheetsSyncQueue(limit = 25) {
     else failed += 1;
   }
   return { processed, failed };
+}
+
+export async function prepareGoogleSheetsManualFlush() {
+  const sql = getDb();
+  const rows = await sql`
+    UPDATE google_sheets_sync_queue
+    SET status = 'pending', available_at = NOW(), last_error = NULL, updated_at = NOW()
+    WHERE status = 'failed'
+    RETURNING id
+  `;
+  return rows.length;
+}
+
+export async function getGoogleSheetsSyncQueueSummary() {
+  const sql = getDb();
+  const rows = (await sql`
+    SELECT status, COUNT(*)::int AS count
+    FROM google_sheets_sync_queue
+    WHERE status <> 'completed'
+    GROUP BY status
+  `) as unknown as Array<{ status: string; count: number }>;
+  return Object.fromEntries(rows.map((row) => [row.status, row.count]));
 }

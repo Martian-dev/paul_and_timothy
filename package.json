@@ -16,6 +16,7 @@
     "test:forms-sheets": "node --experimental-strip-types scripts/forms-sheets-smoke.mjs && node --experimental-strip-types scripts/google-sheets-humanize.test.mjs",
     "db:migrate": "node scripts/migrate.mjs",
     "sheets:init": "node --experimental-strip-types scripts/init-google-sheets.mjs",
+    "sheets:flush": "node --experimental-strip-types scripts/flush-google-sheets.mjs",
     "format": "prettier --write ."
   },
   "dependencies": {
