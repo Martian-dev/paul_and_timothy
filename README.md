@@ -1,6 +1,16 @@
 npm install
 npm run dev
 
+## Courses and the LMS
+
+Keep `VITE_LMS_ENABLED=false` until the LMS is ready. For local integration, install the website dependencies and start `bun run dev:checkout` in the companion LMS checkout. In a second LMS terminal run `bun run dev:website /path/to/paul_and_timothy`. Open [Courses](http://localhost:5174/courses). The launcher uses the LMS development Clerk keys and database URL for the website process. Profile sync can update development Neon. The course database is disposable.
+
+For release, compare [the website production template](.env.production.example) with the existing Vercel project settings. Keep the existing event webhook and site credentials in place. Use Node 24 and run `bun install --frozen-lockfile`, `npm test` and `bun run build`. The LMS project needs its own production template.
+
+Follow the LMS repository’s `docs/deploy.md`. Add both Vercel rewrites for `/learn` and `/learn/:path*` targeting the stable LMS host. Use the same production Clerk instance and Neon branch, with separate database roles. Confirm the course is published and the shared host serves the course page. Then set `VITE_LMS_ENABLED=true` on the website and rebuild. This enables My Courses and routes the old Bible Explosion page to the combined page. Disable and rebuild before removing the proxy.
+
+Keep `src/components/brand-navigation.tsx` in sync with the LMS. Each app supplies its own links and session controls.
+
 ## Database
 
 The app uses Neon Postgres for application data and Clerk for authentication.
