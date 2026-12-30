@@ -5,8 +5,28 @@
 //     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { loadEnv } from "vite";
 import { homedir } from "node:os";
 import { join } from "node:path";
+
+// Vercel is the production target; Lovable builds still force their own preset.
+const nitro = {
+  preset: "vercel",
+  experimental: { tasks: true },
+  tasks: {
+    "razorpay:reconcile": {
+      handler: join(process.cwd(), "src/tasks/razorpay-reconcile.ts"),
+      description: "Reconcile unresolved Razorpay payment attempts",
+    },
+    "google-sheets:sync": {
+      handler: join(process.cwd(), "src/tasks/google-sheets-sync.ts"),
+      description: "Retry pending Google Sheets admin-view updates",
+    },
+  },
+  scheduledTasks: {
+    "0 3 * * *": ["razorpay:reconcile", "google-sheets:sync"],
+  },
+};
 
 export default defineConfig({
   vite: {
@@ -14,6 +34,17 @@ export default defineConfig({
     // drive (where atomic renames can be locked) and the size-limited /tmp.
     cacheDir: join(homedir(), ".cache", "paul-and-timothy-vite"),
     server: {
+      // Local integration uses the same path as the production website rewrite.
+      proxy:
+        loadEnv("development", process.cwd(), "VITE_LMS_").VITE_LMS_ENABLED === "true"
+          ? {
+              "^/learn(?:/|[?]|$)": {
+                target: "http://localhost:3002",
+                headers: { "x-pttc-site": "preview" },
+                ws: true,
+              },
+            }
+          : undefined,
       // Files live on /mnt/c (Windows drive via WSL); inotify events don't fire
       // there, so the dev server never sees changes without polling.
       watch: { usePolling: true },
@@ -26,22 +57,5 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
-  // Vercel is the production target; Lovable builds still force their own preset.
-  nitro: {
-    preset: "vercel",
-    experimental: { tasks: true },
-    tasks: {
-      "razorpay:reconcile": {
-        handler: join(process.cwd(), "src/tasks/razorpay-reconcile.ts"),
-        description: "Reconcile unresolved Razorpay payment attempts",
-      },
-      "google-sheets:sync": {
-        handler: join(process.cwd(), "src/tasks/google-sheets-sync.ts"),
-        description: "Retry pending Google Sheets admin-view updates",
-      },
-    },
-    scheduledTasks: {
-      "0 3 * * *": ["razorpay:reconcile", "google-sheets:sync"],
-    },
-  },
+  nitro,
 });
