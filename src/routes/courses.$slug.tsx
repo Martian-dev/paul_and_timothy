@@ -1,4 +1,5 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { bibleExplosion, courseHref, learningEnabled } from "@/lib/learning";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { ArrowRight, Clock, Plus, Signal, Sparkles } from "lucide-react";
@@ -21,6 +22,9 @@ const getYoutubeEmbedUrl = (url: string) => {
 
 export const Route = createFileRoute("/courses/$slug")({
   loader: ({ params }) => {
+    if (learningEnabled && ["bible-exposition", "bible-explosion"].includes(params.slug)) {
+      throw redirect({ href: bibleExplosion, reloadDocument: true });
+    }
     const course = getCourse(params.slug);
     if (!course) throw notFound();
     return { course };
@@ -28,7 +32,10 @@ export const Route = createFileRoute("/courses/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) {
       return {
-        meta: [{ title: "Course unavailable — Paul & Timothy" }, { name: "robots", content: "noindex" }],
+        meta: [
+          { title: "Course unavailable — Paul & Timothy" },
+          { name: "robots", content: "noindex" },
+        ],
       };
     }
     const { course } = loaderData;
@@ -52,11 +59,12 @@ function CoursePage() {
   const [open, setOpen] = useState<number | null>(0);
   const videoEmbedUrl = course.videoUrl ? getYoutubeEmbedUrl(course.videoUrl) : null;
   const allowedSlugs = ["bible-exposition", "kingdom-shakers"];
-  const similar = courses.filter((c) => allowedSlugs.includes(c.slug) && c.slug !== course.slug).slice(0, 2);
+  const similar = courses
+    .filter((c) => allowedSlugs.includes(c.slug) && c.slug !== course.slug)
+    .slice(0, 2);
 
   return (
-    <div className="min-h-screen bg-background">
-
+    <main className="min-h-screen bg-background">
       <div className="mx-auto max-w-6xl px-6 pt-28 pb-24 md:pt-32">
         {/* Breadcrumb */}
         <nav className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted-foreground">
@@ -64,7 +72,7 @@ function CoursePage() {
             Home
           </Link>
           <span>/</span>
-          <a href="/#courses" className="hover:text-primary">
+          <a href="/courses" className="hover:text-primary">
             Courses
           </a>
           <span>/</span>
@@ -93,9 +101,13 @@ function CoursePage() {
                 {course.title}
               </h1>
               {course.subtitle && (
-                <div className="mt-2 font-serif text-xl text-teal md:text-2xl">{course.subtitle}</div>
+                <div className="mt-2 font-serif text-xl text-teal md:text-2xl">
+                  {course.subtitle}
+                </div>
               )}
-              <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/75">{course.desc}</p>
+              <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/75">
+                {course.desc}
+              </p>
 
               <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-white/70">
                 <span className="inline-flex items-center gap-1.5">
@@ -107,10 +119,10 @@ function CoursePage() {
               </div>
 
               <Link
-                to="/assessment"
+                to="/interaction"
                 className="mt-8 inline-flex items-center gap-2 rounded-full border border-white/60 px-7 py-3 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-primary"
               >
-                <ArrowRight className="h-4 w-4" /> Start this module
+                <ArrowRight className="h-4 w-4" /> Talk to a mentor
               </Link>
             </div>
           </div>
@@ -118,8 +130,8 @@ function CoursePage() {
 
         {videoEmbedUrl && (
           <section aria-labelledby="course-video-heading" className="mt-10">
-            <h2 id="course-video-heading" className="sr-only">
-              {course.title} video
+            <h2 id="course-video-heading" className="mb-5 text-center text-2xl font-medium">
+              {course.slug === "bible-exposition" ? "Preview lesson 1" : course.title + " video"}
             </h2>
             <div className="mx-auto max-w-4xl overflow-hidden rounded-3xl border border-border/60 bg-card shadow-card">
               <div className="relative aspect-video w-full">
@@ -139,17 +151,24 @@ function CoursePage() {
 
         <div className="mt-12 max-w-3xl space-y-5">
           {course.summary.split("\n\n").map((para) => (
-            <p key={para.slice(0, 24)} className="text-lg leading-relaxed text-muted-foreground">{para}</p>
+            <p key={para.slice(0, 24)} className="text-lg leading-relaxed text-muted-foreground">
+              {para}
+            </p>
           ))}
         </div>
 
         {/* What You'll Gain */}
         {course.gains && (
           <section className="mt-16">
-            <h2 className="font-serif text-2xl font-medium text-primary md:text-3xl">{course.gainsHeadline ?? "By completing this module, you will:"}</h2>
+            <h2 className="font-serif text-2xl font-medium text-primary md:text-3xl">
+              {course.gainsHeadline ?? "By completing this module, you will:"}
+            </h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {course.gains.map((gain) => (
-                <li key={gain} className="flex items-start gap-3 rounded-2xl border border-border/60 bg-card p-5 text-sm leading-relaxed text-foreground/80 shadow-sm">
+                <li
+                  key={gain}
+                  className="flex items-start gap-3 rounded-2xl border border-border/60 bg-card p-5 text-sm leading-relaxed text-foreground/80 shadow-sm"
+                >
                   <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-teal-deep" />
                   {gain}
                 </li>
@@ -165,7 +184,9 @@ function CoursePage() {
 
         {/* Outline */}
         <section className="mt-16">
-          <h2 className="font-serif text-2xl font-medium text-primary md:text-3xl">{course.outlineHeadline ?? "Course Outline"}</h2>
+          <h2 className="font-serif text-2xl font-medium text-primary md:text-3xl">
+            {course.outlineHeadline ?? "Course Outline"}
+          </h2>
           <div className="mt-6 space-y-3">
             {course.outline.map((o, i) => (
               <motion.div
@@ -179,7 +200,9 @@ function CoursePage() {
                 <button
                   onClick={() => setOpen(open === i ? null : i)}
                   className={`flex w-full items-center gap-4 px-6 py-4 text-left transition-colors duration-300 ${
-                    open === i ? "gradient-brand text-white" : "bg-card text-primary hover:bg-accent"
+                    open === i
+                      ? "gradient-brand text-white"
+                      : "bg-card text-primary hover:bg-accent"
                   }`}
                   aria-expanded={open === i}
                 >
@@ -205,7 +228,9 @@ function CoursePage() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-6 py-5 text-sm leading-relaxed text-muted-foreground">{o.body}</p>
+                    <p className="px-6 py-5 text-sm leading-relaxed text-muted-foreground">
+                      {o.body}
+                    </p>
                   </div>
                 </div>
               </motion.div>
@@ -223,25 +248,25 @@ function CoursePage() {
               <TestimonialVideoGrid />
             </div>
           ) : (
-          <div className="mt-6 grid gap-6 sm:grid-cols-2">
-            {course.testimonials.map((t) => (
-              <motion.figure
-                key={t.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.6 }}
-                className="hover-lift rounded-3xl bg-card p-7 shadow-card"
-              >
-                <blockquote className="font-serif text-lg leading-snug text-primary">
-                  “{t.quote}”
-                </blockquote>
-                <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-teal-deep">
-                  {t.name} · <span className="text-muted-foreground">{t.role}</span>
-                </p>
-              </motion.figure>
-            ))}
-          </div>
+            <div className="mt-6 grid gap-6 sm:grid-cols-2">
+              {course.testimonials.map((t) => (
+                <motion.figure
+                  key={t.name}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.6 }}
+                  className="hover-lift rounded-3xl bg-card p-7 shadow-card"
+                >
+                  <blockquote className="font-serif text-lg leading-snug text-primary">
+                    “{t.quote}”
+                  </blockquote>
+                  <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-teal-deep">
+                    {t.name} · <span className="text-muted-foreground">{t.role}</span>
+                  </p>
+                </motion.figure>
+              ))}
+            </div>
           )}
         </section>
 
@@ -252,10 +277,9 @@ function CoursePage() {
           </h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
             {similar.map((c) => (
-              <Link
+              <a
                 key={c.slug}
-                to="/courses/$slug"
-                params={{ slug: c.slug }}
+                href={courseHref(c.slug)}
                 className="hover-lift group overflow-hidden rounded-3xl bg-card shadow-card"
               >
                 <div className="relative aspect-[16/9] overflow-hidden">
@@ -277,11 +301,11 @@ function CoursePage() {
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
                 </div>
-              </Link>
+              </a>
             ))}
           </div>
         </section>
       </div>
-    </div>
+    </main>
   );
 }

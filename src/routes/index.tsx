@@ -1,3 +1,4 @@
+import { courseHref } from "@/lib/learning";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
@@ -473,9 +474,9 @@ function Audience() {
     {
       title: "I'm already serving, and want to grow.",
       desc: "Sharpen your spiritual foundation, kingdom values and develop practical skills for your specific calling.",
-      cta: "Explore Advance courses",
+      cta: "Explore Courses",
       img: communityImg,
-      link: "/courses?level=Advance#course-catalog",
+      link: "/courses#course-catalog",
     },
     {
       title: "Help my team grow.",
@@ -708,11 +709,11 @@ function Courses() {
       tag: "Module One",
       slug: "bible-exposition",
       title: "Bible Explosion",
-      desc: "Ten hours. Ten days. A daily practice that moves you from knowing about Scripture to knowing God's will and your calling within it.",
+      desc: "Follow the story of Scripture from Genesis to Revelation in 15 video lessons and 10 quizzes across 10 days.",
     },
     {
       img: callingImg,
-      tag: "Module Two",
+      tag: "Module Two · Coming soon",
       slug: "kingdom-shakers",
       title: "Kingdom Shakers (Knowing Your Call)",
       desc: "Identify your calling and your gifts, discern a faithful next step, and build the spiritual rhythms to sustain it.",
@@ -765,14 +766,13 @@ function Courses() {
               <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted-foreground">
                 {c.desc}
               </p>
-              <Link
-                to="/courses/$slug"
-                params={{ slug: c.slug }}
+              <a
+                href={courseHref(c.slug)}
                 className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors group-hover:text-teal-deep"
               >
-                Explore Course
+                {c.slug === "kingdom-shakers" ? "Preview course" : "Explore course"}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
+              </a>
             </div>
           </motion.article>
         ))}

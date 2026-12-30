@@ -27,6 +27,12 @@ assert.equal(getPendingAuthRedirect(), undefined);
 rememberAuthRedirect("/register?event=alethia");
 clearPendingAuthRedirect();
 assert.equal(getPendingAuthRedirect(), undefined);
+const lesson = "/learn/courses/bible-explosion";
+assert.equal(authUrl("/sign-in", lesson), "/sign-in?redirect=%2Flearn%2Fcourses%2Fbible-explosion");
+rememberAuthRedirect(lesson);
+assert.equal(getPendingAuthRedirect(), lesson);
+clearPendingAuthRedirect();
+
 delete globalThis.window;
 
 assert.equal(sanitizeAuthRedirect("/register?event=alethia"), "/register?event=alethia");
@@ -110,13 +116,8 @@ for (const file of [
 }
 
 const coursesSource = fs.readFileSync("src/routes/courses.index.tsx", "utf8");
-assert.match(
-  coursesSource,
-  /search=\{\{ course: undefined, redirect: "\/courses" \}\}/,
-  "the course CTA must preserve the course route after authentication",
-);
-assert.match(coursesSource, /to="\/sign-in\/\$"/);
-
+assert.match(coursesSource, /href=\{courseHref\(course.slug\)\}/);
+assert.match(coursesSource, /href=\{courseHref\("bible-exposition"\)\}/);
 const rootSource = fs.readFileSync("src/routes/__root.tsx", "utf8");
 assert.match(
   rootSource,

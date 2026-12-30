@@ -67,7 +67,8 @@ export const courses: Course[] = [
       {
         name: "James K.",
         role: "Youth pastor, Lagos",
-        quote: "This training changed how I see young people — not as a project, but as the church right now.",
+        quote:
+          "This training changed how I see young people — not as a project, but as the church right now.",
         img: mentorshipImg,
       },
       {
@@ -111,13 +112,15 @@ export const courses: Course[] = [
       {
         name: "David & Sarah R.",
         role: "Marriage mentors",
-        quote: "We didn't just learn techniques — we learned how to be present with people in pain.",
+        quote:
+          "We didn't just learn techniques — we learned how to be present with people in pain.",
         img: callingImg,
       },
       {
         name: "Mercy W.",
         role: "Women's group leader",
-        quote: "The biblical foundations changed how I counsel my friends walking through tough seasons.",
+        quote:
+          "The biblical foundations changed how I counsel my friends walking through tough seasons.",
         img: communityImg,
       },
     ],
@@ -165,7 +168,8 @@ export const courses: Course[] = [
       {
         name: "Michael O.",
         role: "Cell group leader",
-        quote: "The referral framework gave me permission to not carry everything alone. That was freeing.",
+        quote:
+          "The referral framework gave me permission to not carry everything alone. That was freeing.",
         img: courseBibleImg,
       },
     ],
@@ -174,7 +178,7 @@ export const courses: Course[] = [
     slug: "kingdom-shakers",
     videoUrl: "https://youtu.be/wiy2VrrMylU",
     img: callingImg,
-    tag: "Course #2",
+    tag: "Module Two · Coming soon",
     title: "Kingdom Shakers",
     subtitle: "Knowing Your Call",
     desc: "Discover your calling, understand how God has designed you, and take your first real step into ministry.",
@@ -196,14 +200,38 @@ export const courses: Course[] = [
     outlineHeadline: "Ten sessions. One a day. From calling to first step.",
     outline: [
       { title: "The Call from God", body: "What a calling is — and what it isn't." },
-      { title: "Discovering Your Call", body: "The signs to look for, and how to test what you're sensing." },
-      { title: "The Ministry of Jesus", body: "How Jesus actually did ministry, and why it still sets the pattern." },
-      { title: "Jesus' Ministry Principles", body: "The convictions underneath the model — and how to carry them." },
-      { title: "The Holy Spirit, Our Helper", body: "Ministry in your own strength, and ministry in His." },
-      { title: "Spiritual Warfare", body: "The opposition you will meet, and the authority you've been given." },
-      { title: "The Gospel Message", body: "Knowing clearly what you're carrying before you carry it." },
-      { title: "Sharing the Gospel", body: "How to speak it — to the person actually in front of you." },
-      { title: "Prayer Fellowship", body: "Starting and sustaining a prayer cell where you already are." },
+      {
+        title: "Discovering Your Call",
+        body: "The signs to look for, and how to test what you're sensing.",
+      },
+      {
+        title: "The Ministry of Jesus",
+        body: "How Jesus actually did ministry, and why it still sets the pattern.",
+      },
+      {
+        title: "Jesus' Ministry Principles",
+        body: "The convictions underneath the model — and how to carry them.",
+      },
+      {
+        title: "The Holy Spirit, Our Helper",
+        body: "Ministry in your own strength, and ministry in His.",
+      },
+      {
+        title: "Spiritual Warfare",
+        body: "The opposition you will meet, and the authority you've been given.",
+      },
+      {
+        title: "The Gospel Message",
+        body: "Knowing clearly what you're carrying before you carry it.",
+      },
+      {
+        title: "Sharing the Gospel",
+        body: "How to speak it — to the person actually in front of you.",
+      },
+      {
+        title: "Prayer Fellowship",
+        body: "Starting and sustaining a prayer cell where you already are.",
+      },
       { title: "Royal Messenger", body: "Stepping out as one sent — and staying faithful in it." },
     ],
     testimonialsHeadline: "Feedback from previous course attendees",
@@ -211,19 +239,22 @@ export const courses: Course[] = [
       {
         name: "Sis. Mahila Jenifer",
         role: "Kingdom Shakers 2026",
-        quote: "The program encouraged me to share the Gospel more boldly and to reflect Christ in my daily life. I'm committed to sharing the Gospel with at least three people this year.",
+        quote:
+          "The program encouraged me to share the Gospel more boldly and to reflect Christ in my daily life. I'm committed to sharing the Gospel with at least three people this year.",
         img: callingImg,
       },
       {
         name: "Sis. Aritta",
         role: "Kingdom Shakers 2026",
-        quote: "This program gave me the confidence to share the Gospel and helped me overcome my hesitation about sharing it one-to-one. I'm planning to share the Gospel with at least eight people this year.",
+        quote:
+          "This program gave me the confidence to share the Gospel and helped me overcome my hesitation about sharing it one-to-one. I'm planning to share the Gospel with at least eight people this year.",
         img: mentorshipImg,
       },
       {
         name: "Bro. Akash",
         role: "Kingdom Shakers 2026",
-        quote: "Through Samuel Brother, God spoke to me and many of my doubts were cleared. I now feel more prepared and confident to step into ministry, especially among teenagers.",
+        quote:
+          "Through Samuel Brother, God spoke to me and many of my doubts were cleared. I now feel more prepared and confident to step into ministry, especially among teenagers.",
         img: courseTeachingImg,
       },
     ],
@@ -271,7 +302,8 @@ export const courses: Course[] = [
       {
         name: "Ruth A.",
         role: "Marketplace believer",
-        quote: "My colleagues started asking me questions. This training taught me what to do with that open door.",
+        quote:
+          "My colleagues started asking me questions. This training taught me what to do with that open door.",
         img: courseTeachingImg,
       },
     ],
@@ -313,7 +345,8 @@ export const courses: Course[] = [
       {
         name: "Peter L.",
         role: "Blog writer",
-        quote: "I went from overthinking every sentence to finishing and publishing. The frameworks were practical.",
+        quote:
+          "I went from overthinking every sentence to finishing and publishing. The frameworks were practical.",
         img: callingImg,
       },
       {
@@ -328,13 +361,13 @@ export const courses: Course[] = [
     slug: "bible-exposition",
     videoUrl: "https://youtu.be/OStIz1o-YM0?si=i9GAuhFnzwHHJW55",
     img: courseBibleImg,
-    tag: "Course #1",
+    tag: "Module One",
     title: "Bible Explosion",
     desc: "A fast, guided journey through all 66 books of the Bible: until the whole story finally fits together.",
     summary:
       "Bible Explosion takes you on a quick and exciting journey through the entire Bible, from Genesis to Revelation.\n\nYou'll come to understand the context, purpose and key message of all 66 books, and discover the big picture: the one great story running through the whole of Scripture. The Bible tells of humanity's fall through sin and God's remarkable plan to redeem it: a plan unfolding from the first page, and fulfilled in Jesus Christ.\n\nBy the end, you won't just know more Bible passages. You'll understand how they connect.",
-    duration: "14 sessions",
-    lessons: "14 sessions",
+    duration: "10 days · 15 videos · 10 quizzes",
+    lessons: "10 days · 15 videos · 10 quizzes",
     level: "Foundational",
     gains: [
       "Gain a clear overview and understanding of all 66 books of the Bible",
@@ -348,21 +381,57 @@ export const courses: Course[] = [
     ],
     gainsClosing:
       "Bible Explosion gives you a strong foundation to understand the whole Bible, live out your faith, and confidently become a witness for Christ.",
-    outlineHeadline: "Fourteen sessions. One unfolding story.",
+    outlineHeadline: "Ten days. One unfolding story.",
     outline: [
-      { title: "Creation (Parts 1 & 2)", body: "Where everything begins — and where everything breaks." },
-      { title: "Chosen People: Abraham", body: "God's promise to one man, and the nation it begins." },
+      {
+        title: "Creation (Parts 1 & 2)",
+        body: "Where everything begins — and where everything breaks.",
+      },
+      {
+        title: "Chosen People: Abraham",
+        body: "God's promise to one man, and the nation it begins.",
+      },
       { title: "Chosen People: Joseph", body: "Betrayal, providence, and a family preserved." },
-      { title: "Chosen People: Moses", body: "Deliverance, the Law, and a people led out of slavery." },
-      { title: "Chosen People: Joshua", body: "Entering the promise, and what faithfulness costs." },
-      { title: "Chosen Nation: Anarchy", body: "The age of the judges — everyone doing what is right in their own eyes." },
-      { title: "Chosen Nation: Royalty", body: "Kings, thrones, and the rise and fall of a kingdom." },
-      { title: "Chosen Nation: Captivity", body: "Exile, discipline, and the God who does not abandon." },
-      { title: "Chosen Messengers: Poetry", body: "The books that teach God's people how to pray, grieve and worship." },
-      { title: "Chosen Messengers: Prophets", body: "Warning, hope, and the promise of a coming Redeemer." },
-      { title: "The Creator's Silence", body: "Four hundred years between the testaments, and what God was doing in them." },
-      { title: "The Chosen Sacrifice", body: "The cross, the resurrection, and the centre of the whole story." },
-      { title: "The Church & the Epistles", body: "How the first believers lived, and what they wrote to one another." },
+      {
+        title: "Chosen People: Moses",
+        body: "Deliverance, the Law, and a people led out of slavery.",
+      },
+      {
+        title: "Chosen People: Joshua",
+        body: "Entering the promise, and what faithfulness costs.",
+      },
+      {
+        title: "Chosen Nation: Anarchy",
+        body: "The age of the judges — everyone doing what is right in their own eyes.",
+      },
+      {
+        title: "Chosen Nation: Royalty",
+        body: "Kings, thrones, and the rise and fall of a kingdom.",
+      },
+      {
+        title: "Chosen Nation: Captivity",
+        body: "Exile, discipline, and the God who does not abandon.",
+      },
+      {
+        title: "Chosen Messengers: Poetry",
+        body: "The books that teach God's people how to pray, grieve and worship.",
+      },
+      {
+        title: "Chosen Messengers: Prophets",
+        body: "Warning, hope, and the promise of a coming Redeemer.",
+      },
+      {
+        title: "The Creator's Silence",
+        body: "Four hundred years between the testaments, and what God was doing in them.",
+      },
+      {
+        title: "The Chosen Sacrifice",
+        body: "The cross, the resurrection, and the centre of the whole story.",
+      },
+      {
+        title: "The Church",
+        body: "How the first believers lived. The Epistles video is coming later.",
+      },
       { title: "The Coming of Jesus", body: "How the story ends - and what we are waiting for." },
     ],
     testimonialsHeadline: "Hear from people who have finished the course",
@@ -375,19 +444,37 @@ export const courses: Course[] = [
     tag: "Module Two",
     title: "Foundations of Discipleship",
     desc: "Learn to make disciples the way Jesus did — relationally, patiently, reproducibly.",
-    summary: "Jesus didn't just teach crowds; He invested deeply in a few. This module explores the biblical model of disciple-making, equipping you to build intentional relationships and guide others toward spiritual maturity.",
+    summary:
+      "Jesus didn't just teach crowds; He invested deeply in a few. This module explores the biblical model of disciple-making, equipping you to build intentional relationships and guide others toward spiritual maturity.",
     duration: "3 months",
     lessons: "12 lessons",
     level: "Foundational",
     outline: [
-      { title: "The Call to Make Disciples", body: "Unpacking the Great Commission and the heart of discipleship." },
-      { title: "The Model of Jesus", body: "How Jesus selected, invested in, and sent out His disciples." },
-      { title: "Life-on-Life Ministry", body: "Moving beyond programs to authentic, relational discipleship." },
-      { title: "Handling Resistance and Growth", body: "Navigating the ups and downs of walking with someone." },
+      {
+        title: "The Call to Make Disciples",
+        body: "Unpacking the Great Commission and the heart of discipleship.",
+      },
+      {
+        title: "The Model of Jesus",
+        body: "How Jesus selected, invested in, and sent out His disciples.",
+      },
+      {
+        title: "Life-on-Life Ministry",
+        body: "Moving beyond programs to authentic, relational discipleship.",
+      },
+      {
+        title: "Handling Resistance and Growth",
+        body: "Navigating the ups and downs of walking with someone.",
+      },
     ],
     testimonials: [
-      { name: "David K.", role: "Youth Leader", quote: "I learned how to stop performing and start investing.", img: callingImg }
-    ]
+      {
+        name: "David K.",
+        role: "Youth Leader",
+        quote: "I learned how to stop performing and start investing.",
+        img: callingImg,
+      },
+    ],
   },
   {
     slug: "called-to-lead",
@@ -395,19 +482,37 @@ export const courses: Course[] = [
     tag: "Module Three",
     title: "Called to Lead",
     desc: "Practical formation for spiritual leadership, character and endurance in ministry.",
-    summary: "True leadership in the Kingdom is about character before competency. This module focuses on the inner life of the leader, spiritual disciplines, and the practical wisdom needed for long-term endurance in ministry.",
+    summary:
+      "True leadership in the Kingdom is about character before competency. This module focuses on the inner life of the leader, spiritual disciplines, and the practical wisdom needed for long-term endurance in ministry.",
     duration: "4 months",
     lessons: "14 lessons",
     level: "Intermediate",
     outline: [
-      { title: "The Character of a Leader", body: "Why integrity, humility, and holiness matter more than gifting." },
-      { title: "Spiritual Disciplines for Leaders", body: "Maintaining your own soul while caring for others." },
-      { title: "Leading Through Conflict", body: "Handling disagreements and difficult people with grace." },
-      { title: "Vision and Endurance", body: "Staying faithful over the long haul without burning out." },
+      {
+        title: "The Character of a Leader",
+        body: "Why integrity, humility, and holiness matter more than gifting.",
+      },
+      {
+        title: "Spiritual Disciplines for Leaders",
+        body: "Maintaining your own soul while caring for others.",
+      },
+      {
+        title: "Leading Through Conflict",
+        body: "Handling disagreements and difficult people with grace.",
+      },
+      {
+        title: "Vision and Endurance",
+        body: "Staying faithful over the long haul without burning out.",
+      },
     ],
     testimonials: [
-      { name: "Rachel P.", role: "Ministry Director", quote: "This course saved me from burnout and renewed my love for serving.", img: communityImg }
-    ]
+      {
+        name: "Rachel P.",
+        role: "Ministry Director",
+        quote: "This course saved me from burnout and renewed my love for serving.",
+        img: communityImg,
+      },
+    ],
   },
   {
     slug: "sent-to-the-nations",
@@ -415,20 +520,38 @@ export const courses: Course[] = [
     tag: "Module Four",
     title: "Sent to the Nations",
     desc: "For those wired for mission — discern where and how to go.",
-    summary: "God's heart is for all nations. Whether you are called across the street or across the globe, this module helps you discern your role in global mission, understand cross-cultural realities, and step out in faith.",
+    summary:
+      "God's heart is for all nations. Whether you are called across the street or across the globe, this module helps you discern your role in global mission, understand cross-cultural realities, and step out in faith.",
     duration: "3 months",
     lessons: "10 lessons",
     level: "Advanced",
     outline: [
-      { title: "God's Heart for the Nations", body: "Tracing the missional thread throughout Scripture." },
-      { title: "Cross-Cultural Realities", body: "Understanding culture, worldview, and contextualization." },
-      { title: "The Role of the Local Church", body: "How churches send and support workers faithfully." },
-      { title: "Discerning Your Go", body: "Practical steps for preparing to move into cross-cultural ministry." },
+      {
+        title: "God's Heart for the Nations",
+        body: "Tracing the missional thread throughout Scripture.",
+      },
+      {
+        title: "Cross-Cultural Realities",
+        body: "Understanding culture, worldview, and contextualization.",
+      },
+      {
+        title: "The Role of the Local Church",
+        body: "How churches send and support workers faithfully.",
+      },
+      {
+        title: "Discerning Your Go",
+        body: "Practical steps for preparing to move into cross-cultural ministry.",
+      },
     ],
     testimonials: [
-      { name: "Michael O.", role: "Missionary", quote: "An invaluable foundation before stepping onto the field.", img: equipmentImg }
-    ]
-  }
+      {
+        name: "Michael O.",
+        role: "Missionary",
+        quote: "An invaluable foundation before stepping onto the field.",
+        img: equipmentImg,
+      },
+    ],
+  },
 ];
 
 export const getCourse = (slug: string) => courses.find((c) => c.slug === slug);

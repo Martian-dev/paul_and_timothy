@@ -1,5 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
+import { createFileRoute } from "@tanstack/react-router";
+import { courseHref, learningEnabled } from "@/lib/learning";
+import bibleImg from "@/assets/course-bible.jpg";
 import {
   ArrowRight,
   Award,
@@ -8,15 +9,9 @@ import {
   ChevronDown,
   Clock3,
   Compass,
-  GraduationCap,
   HeartHandshake,
-  Play,
-  Search,
-  Sparkles,
   Users,
-  X,
 } from "lucide-react";
-import { useMemo, useState, useEffect } from "react";
 import equipmentImg from "@/assets/pttc-equipment.webp";
 import mentorshipImg from "@/assets/pttc-mentorship.webp";
 import communityImg from "@/assets/pttc-community-learning.webp";
@@ -25,31 +20,24 @@ import { MentorCTA } from "@/components/MentorCTA";
 
 export const Route = createFileRoute("/courses/")({ component: CoursesPage });
 
-const courseImages = [equipmentImg, communityImg, mentorshipImg, callingImg];
 const courses = [
   {
     title: "Bible Explosion",
     slug: "bible-exposition",
     category: "Module One",
-    level: "Foundational",
     desc: "A fast, guided journey through all 66 books from Genesis to Revelation, until the whole story fits together.",
-    sessions: "14 sessions",
-    tag: "Foundational",
+    sessions: "10 days · 15 videos · 10 quizzes",
+    image: bibleImg,
   },
   {
     title: "Kingdom Shakers (Knowing Your Call)",
     slug: "kingdom-shakers",
     category: "Module Two",
-    level: "Foundational",
     desc: "Discover your calling, understand how God has designed you, and take your first real step into ministry.",
-    sessions: "10 sessions over 10 days",
-    tag: "Foundational",
+    sessions: "10 days · 10 sessions",
+    image: callingImg,
   },
-].map((course, index) => ({
-  ...course,
-  image: courseImages[index % courseImages.length],
-  number: index + 1,
-}));
+];
 
 const skillGroups = [
   {
@@ -80,259 +68,115 @@ const skillGroups = [
 const faqs = [
   {
     question: "How do I access a course?",
-    answer:
-      'Choose "Start course" on either module. You\'ll be taken to the page where you can sign up and get started.',
+    answer: learningEnabled
+      ? "Open Bible Explosion to see the syllabus and enrollment status. Once enrolled, sign in and choose My Courses to pick up where you left off."
+      : "Explore the module outline and talk to a mentor about joining the next course.",
   },
   {
     question: "How long does each module take?",
     answer:
-      "Both modules are designed to be taken one session per day: Bible Explosion has 14 sessions over 14 days, and Kingdom Shakers has 10 sessions over 10 days.",
+      "Bible Explosion has 15 video lessons and 10 quizzes across 10 days. Kingdom Shakers is a separate 10-day course coming soon.",
   },
   {
     question: "Do I need previous ministry experience?",
     answer:
-      "No. Both modules are built for believers beginning to explore their calling, as well as those already serving who want a stronger foundation.",
+      "No. You can begin here whether you’re exploring your calling or already serving in ministry.",
   },
   {
     question: "Will I receive a certificate?",
-    answer:
-      "Yes: on completing the required lessons for your module.",
+    answer: learningEnabled
+      ? "For Bible Explosion, finish the required lessons, pass each quiz and submit the requested feedback. Then confirm the name to print on your certificate in My Courses."
+      : "Bible Explosion includes a certificate after you finish the required lessons, quizzes and feedback.",
   },
   {
     question: "Are the courses online?",
     answer:
-      "Both modules are available online. We also run in-person training programs. See Upcoming Events for dates.",
+      "Bible Explosion is an online course. You can also find in-person training under Upcoming Events.",
   },
 ];
 
-
-
 function CoursesPage() {
-  const [query, setQuery] = useState("");
-  const levels = ["All", "Foundational", "Advance"];
-  const [level, setLevel] = useState<string>(() => {
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
-      const levelParam = params.get("level");
-      if (levelParam && levels.includes(levelParam)) {
-        return levelParam;
-      }
-    }
-    return "All";
-  });
-  
-  const visible = useMemo(() => {
-    const normalisedQuery = query.trim().toLowerCase();
-
-    return courses.filter((course) =>
-      (level === "All" || course.level === level) &&
-      [course.title, course.category, course.desc]
-        .join(" ")
-        .toLowerCase()
-        .includes(normalisedQuery),
-    );
-  }, [query, level]);
-
-  const [placeholder, setPlaceholder] = useState("");
-
-  useEffect(() => {
-    const phrases = [
-      "Search courses...",
-      "Search leadership training...",
-      "Search Bible courses...",
-      "Search ministry pathways...",
-    ];
-    let currentPhraseIndex = 0;
-    let currentCharIndex = 0;
-    let isDeleting = false;
-    let timeout: ReturnType<typeof setTimeout>;
-
-    const type = () => {
-      const currentPhrase = phrases[currentPhraseIndex];
-
-      if (isDeleting) {
-        setPlaceholder(currentPhrase.substring(0, currentCharIndex - 1));
-        currentCharIndex--;
-      } else {
-        setPlaceholder(currentPhrase.substring(0, currentCharIndex + 1));
-        currentCharIndex++;
-      }
-
-      let typeSpeed = isDeleting ? 40 : 80;
-
-      if (!isDeleting && currentCharIndex === currentPhrase.length) {
-        typeSpeed = 2000;
-        isDeleting = true;
-      } else if (isDeleting && currentCharIndex === 0) {
-        isDeleting = false;
-        currentPhraseIndex = (currentPhraseIndex + 1) % phrases.length;
-        typeSpeed = 400;
-      }
-
-      timeout = setTimeout(type, typeSpeed);
-    };
-
-    timeout = setTimeout(type, 800);
-    return () => clearTimeout(timeout);
-  }, []);
-
   return (
-    <div className="min-h-screen bg-background">
-      <motion.main initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}>
-        <section className="relative overflow-hidden gradient-hero px-6 py-20 text-white md:py-28">
-          <div className="absolute -right-28 top-10 h-96 w-96 rounded-full bg-teal/20 blur-3xl" />
-          <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.2fr_.8fr] lg:items-end">
-            <div>
-              
-              <h1 className="mt-6 max-w-3xl text-5xl font-medium leading-[1.04] md:text-7xl">
-                Get trained. Get equipped. <em className="text-teal not-italic">Get sent.</em>
-              </h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
-                Short, focused training for ordinary believers with a heart to serve: built for people with jobs, families and lives already in motion.
-              </p>
-            </div>
-            <div className="rounded-[2rem] border border-white/15 bg-white/10 p-6 backdrop-blur-md">
-              <div className="text-sm font-semibold">Two modules to begin with.</div>
-              <p className="mt-2 text-sm leading-relaxed text-white/70">
-                Start by understanding the whole of Scripture, or by naming the calling God has already placed on you.
-              </p>
+    <div className="min-h-screen bg-background pt-20 md:pt-[104px]">
+      <main>
+        <section className="relative isolate overflow-hidden bg-primary text-white">
+          <img
+            src={communityImg}
+            alt=""
+            fetchPriority="high"
+            className="absolute inset-y-0 right-0 -z-20 h-full w-full object-cover object-center md:w-[64%]"
+          />
+          <div className="absolute inset-0 -z-10 bg-linear-to-r from-primary via-primary/85 to-primary/35 md:via-primary md:via-[38%] md:to-transparent" />
+          <div className="mx-auto max-w-7xl px-6 py-10 md:py-14">
+            <p className="flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[.2em] text-teal">
+              <span className="h-px w-9 bg-current" />
+              Courses
+            </p>
+            <h1 className="mt-5 max-w-2xl text-[clamp(2.25rem,4.2vw,3.75rem)] font-medium leading-[1.08]">
+              Get trained.
+              <br />
+              Get equipped.
+              <br />
+              <span className="text-teal">Get sent.</span>
+            </h1>
+            <p className="mt-5 max-w-md text-[17px] leading-relaxed text-white/85">
+              Build a daily rhythm of Bible study and discover how your gifts can serve your church
+              and community.
+            </p>
+          </div>
+        </section>
+        <section
+          id="course-catalog"
+          aria-label="Course catalog"
+          className="mx-auto grid max-w-7xl scroll-mt-28 gap-7 px-6 py-12 md:grid-cols-2 md:py-16"
+        >
+          {courses.map((course) => {
+            const soon = course.slug === "kingdom-shakers";
+            return (
               <a
-                href="/interaction"
-                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-teal transition hover:text-white"
+                key={course.slug}
+                href={courseHref(course.slug)}
+                className="hover-lift group flex flex-col overflow-hidden rounded-3xl border border-border/60 bg-card shadow-card"
               >
-                Start a conversation <ArrowRight className="h-4 w-4" />
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section id="course-catalog" className="scroll-mt-6 px-6 py-20 md:py-28">
-          <div className="mx-auto max-w-7xl">
-            <div className="flex flex-col gap-8">
-              <div>
-                <div className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[.22em] text-teal-deep">
-                  <span className="h-px w-8 bg-teal-deep" /> Our Modules
+                <div className="relative aspect-[2.2] overflow-hidden">
+                  <img
+                    src={course.image}
+                    alt=""
+                    className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  {soon && (
+                    <span className="absolute left-5 top-5 rounded-full bg-background px-4 py-2 text-[13px] font-semibold text-primary">
+                      Coming soon
+                    </span>
+                  )}
                 </div>
-                <h2 className="text-4xl font-medium leading-tight text-primary md:text-5xl">
-                  Training for the work{" "}
-                  <em className="text-teal-deep not-italic">God has called you to.</em>
-                </h2>
-              </div>
-              <label className="relative block w-full max-w-md">
-                <span className="sr-only">Search courses</span>
-                <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-primary/70" />
-                <input
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder={placeholder}
-                  className="h-14 w-full rounded-full border border-border/50 bg-white pl-12 pr-12 text-sm text-primary shadow-sm outline-none transition focus:border-teal-deep focus:ring-2 focus:ring-teal/30"
-                />
-                {query && (
-                  <button
-                    type="button"
-                    onClick={() => setQuery("")}
-                    className="absolute right-2 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full text-primary/70 transition hover:bg-muted hover:text-primary"
-                    aria-label="Clear search"
+                <div className="flex flex-1 flex-col p-6 sm:p-8">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] sm:text-[14px]">
+                    <span className="text-[12px] font-semibold uppercase tracking-[.18em] text-[#146c65]">
+                      {course.category}
+                    </span>
+                    <span className="inline-flex items-center gap-2 text-muted-foreground">
+                      <Clock3 className="size-4" />
+                      {course.sessions}
+                    </span>
+                  </div>
+                  <h2 className="mt-4 text-[24px] font-medium text-primary sm:text-3xl">
+                    {course.title}
+                  </h2>
+                  <p className="mt-3 flex-1 text-[16px] leading-relaxed text-muted-foreground">
+                    {course.desc}
+                  </p>
+                  <span
+                    className={`mt-7 inline-flex min-h-11 w-fit items-center gap-3 rounded-full px-6 text-[16px] font-semibold ${soon ? "border border-border text-primary" : "bg-primary text-primary-foreground"}`}
                   >
-                    <X className="h-4 w-4" />
-                  </button>
-                )}
-              </label>
-            </div>
-            
-            <div className="mt-8 flex flex-wrap justify-start gap-3">
-              {levels.map((l) => (
-                <button
-                  key={l}
-                  onClick={() => setLevel(l)}
-                  className={`px-8 py-3 rounded-full text-base font-semibold transition-colors ${
-                    level === l
-                      ? "bg-primary text-white shadow-md"
-                      : "bg-[#e8e6e1] text-primary hover:bg-[#dcd9d2]"
-                  }`}
-                >
-                  {l}
-                </button>
-              ))}
-            </div>
-            
-            
-            {visible.length === 0 ? (
-              <div className="mt-20 flex flex-col items-center text-center">
-                <p className="text-2xl font-medium text-primary">No training found yet.</p>
-                <button 
-                  onClick={() => setLevel("All")}
-                  className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-teal-deep transition hover:text-teal"
-                >
-                  Show all training <ArrowRight className="h-4 w-4" />
-                </button>
-              </div>
-            ) : (
-              <>
-                <p className="mt-12 text-sm text-muted-foreground" aria-live="polite">
-                  {visible.length} of {level === "All" ? courses.length : courses.filter(c => c.level === level).length} courses available {level !== "All" ? `in ${level}` : ''}
-                </p>
-                <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                  {visible.map((course, index) => (
-                    <motion.article
-                      initial={{ opacity: 0, y: 18 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: index * 0.04, duration: 0.35 }}
-                  key={course.title}
-                  className="group flex overflow-hidden rounded-[1.75rem] bg-card shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-soft"
-                >
-                  <Link
-                    to="/courses/$slug"
-                    params={{ slug: course.slug }}
-                    className="flex min-w-0 flex-1 flex-col"
-                  >
-                    <div className="relative aspect-[16/8] overflow-hidden bg-primary">
-                      <img
-                        src={course.image}
-                        alt=""
-                        className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent" />
-                      <span className="absolute bottom-4 right-5 font-serif text-3xl text-white/90">
-                        {String(course.number).padStart(2, "0")}
-                      </span>
-                    </div>
-                    <div className="flex min-w-0 flex-1 flex-col p-7">
-                      <span className="text-[11px] font-semibold uppercase tracking-[.18em] text-teal-deep">
-                        {course.category}
-                      </span>
-                      <h3 className="mt-5 text-3xl font-medium leading-tight text-primary">
-                        {course.title}
-                      </h3>
-                      <div className="mt-5 flex gap-4 border-y border-border/60 py-4 text-xs text-muted-foreground">
-                        <span className="flex items-center gap-1.5">
-                          <Clock3 className="h-4 w-4 text-teal-deep" />
-                          {course.sessions}
-                        </span>
-                        <span className="flex items-center gap-1.5">
-                          <BookOpen className="h-4 w-4 text-teal-deep" />
-                          {course.tag}
-                        </span>
-                      </div>
-                      <p className="mt-5 flex-1 text-sm leading-relaxed text-foreground/75">
-                        {course.desc}
-                      </p>
-                      <span
-                        className="mt-7 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition group-hover:-translate-y-0.5 group-hover:shadow-card"
-                      >
-                        <Sparkles className="h-4 w-4" /> Explore course
-                      </span>
-                    </div>
-                  </Link>
-                </motion.article>
-              ))}
-            </div>
-            </>
-          )}
-          </div>
+                    {soon ? "Preview course" : "Explore course"}
+                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </a>
+            );
+          })}
         </section>
-
         <section className="bg-primary px-6 py-20 text-white md:py-28">
           <div className="mx-auto max-w-7xl">
             <div className="max-w-3xl">
@@ -402,15 +246,15 @@ function CoursesPage() {
                 <em className="text-teal-deep not-italic">Mark the milestone.</em>
               </h2>
               <p className="mt-6 max-w-xl leading-relaxed text-muted-foreground">
-                Eligible courses can lead to a certificate after the required lessons and
-                assessments are complete. You will see the exact completion requirements before
-                enrolment, so you know what you are working toward.
+                To earn your Bible Explosion certificate, watch the lessons, pass all ten quizzes
+                and submit the requested feedback. Confirm the name you want on your certificate
+                before downloading it.
               </p>
               <ul className="mt-7 space-y-3 text-sm text-foreground/80">
                 {[
-                  "A clear record of your completed training",
-                  "A meaningful milestone for your ministry journey",
-                  "Course-specific requirements shared before you begin",
+                  "Your name as you want it printed",
+                  "Course title and date of completion",
+                  "A PDF you can download again",
                 ].map((benefit) => (
                   <li key={benefit} className="flex items-start gap-3">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-teal-deep" />
@@ -418,19 +262,15 @@ function CoursesPage() {
                   </li>
                 ))}
               </ul>
-              <Link
-                to="/sign-in/$"
-                params={{ _splat: "" }}
-                search={{ course: undefined, redirect: "/courses" }}
+              <a
+                href={courseHref("bible-exposition")}
                 className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-7 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-card focus:outline-none focus:ring-2 focus:ring-ring"
               >
-                Start an eligible course <ArrowRight className="h-4 w-4" />
-              </Link>
+                Explore Bible Explosion <ArrowRight className="h-4 w-4" />
+              </a>
             </div>
           </div>
         </section>
-
-
 
         <section className="px-6 py-20 md:py-28">
           <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
@@ -498,14 +338,16 @@ function CoursesPage() {
                     <span>{faq.question}</span>
                     <ChevronDown className="h-5 w-5 shrink-0 text-teal-deep transition-transform group-open:rotate-180" />
                   </summary>
-                  <p className="px-6 pb-6 text-sm leading-relaxed text-muted-foreground">{faq.answer}</p>
+                  <p className="px-6 pb-6 text-sm leading-relaxed text-muted-foreground">
+                    {faq.answer}
+                  </p>
                 </details>
               ))}
             </div>
           </div>
         </section>
         <MentorCTA />
-      </motion.main>
+      </main>
     </div>
   );
 }
