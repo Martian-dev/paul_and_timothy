@@ -1,3 +1,4 @@
+import { learningEnabled, myCourses } from "@/lib/learning";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SignOutButton, UserProfile, useUser } from "@clerk/tanstack-react-start";
 import { ArrowRight, CheckCircle2, Clock3, Receipt, ShieldCheck } from "lucide-react";
@@ -48,7 +49,7 @@ function AccountPage() {
             Your account
           </p>
           <h1 className="mt-3 font-serif text-4xl font-bold text-primary md:text-5xl">
-            Registered events
+            Your profile and activity
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
             Signed in as{" "}
@@ -57,6 +58,20 @@ function AccountPage() {
           </p>
         </div>
 
+        {learningEnabled && (
+          <a
+            href={myCourses}
+            className="mb-10 flex items-center justify-between gap-5 rounded-3xl bg-primary p-6 text-primary-foreground transition hover:shadow-soft sm:p-8"
+          >
+            <div>
+              <h2 className="text-2xl font-medium">My Courses</h2>
+              <p className="mt-2 text-sm text-white/80">
+                Continue learning, download certificates and view course receipts.
+              </p>
+            </div>
+            <ArrowRight className="shrink-0 text-teal" />
+          </a>
+        )}
         <div className="space-y-8">
           <section aria-labelledby="profile-heading">
             <div className="mb-4">

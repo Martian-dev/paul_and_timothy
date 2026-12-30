@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 /**
  * FirstLoadConfetti — standalone, removable celebratory confetti burst.
- * Fires every time the homepage ("/") loads.
+ * Fires once per tab, including when the learner returns from /learn.
  * To remove permanently: delete this file and its usage in routes/__root.tsx.
  */
 
@@ -25,7 +25,16 @@ interface Particle {
 
 export function FirstLoadConfetti() {
   useEffect(() => {
-    if (window.location.pathname !== "/") return;
+    if (
+      window.location.pathname !== "/" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    try {
+      if (sessionStorage.getItem("pttc.welcomed")) return;
+    } catch {
+      return;
+    }
 
     const canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden", "true");
@@ -103,7 +112,14 @@ export function FirstLoadConfetti() {
       }
     };
 
-    raf = requestAnimationFrame(tick);
+    raf = requestAnimationFrame((now) => {
+      try {
+        sessionStorage.setItem("pttc.welcomed", "1");
+      } catch {
+        // Keep the greeting optional when storage is blocked.
+      }
+      tick(now);
+    });
     return () => {
       cancelAnimationFrame(raf);
       canvas.remove();

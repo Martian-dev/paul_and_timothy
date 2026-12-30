@@ -133,10 +133,21 @@ function RootShell({ children }: { children: ReactNode }) {
          * Keep the UI bundle enabled so those components mount against the
          * same Clerk instance instead of failing after hydration with
          * "Clerk was not loaded with Ui components".
-        */}
+         */}
         <ClerkProvider
           signInUrl="/sign-in"
           signUpUrl="/sign-up"
+          localization={{
+            signIn: {
+              start: {
+                title: "Sign in to Paul & Timothy",
+                titleCombined: "Sign in to Paul & Timothy",
+              },
+            },
+            signUp: {
+              start: { title: "Join Paul & Timothy", titleCombined: "Join Paul & Timothy" },
+            },
+          }}
           appearance={{ theme: shadcn }}
           prefetchUI
         >

@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Youtube } from "lucide-react";
+import { learningEnabled, myCourses } from "@/lib/learning";
 import logoWhite from "@/assets/logo_white_text.webp";
 
 type FooterLink = { label: string; to?: string; href?: string };
@@ -27,7 +28,8 @@ const cols: { title: string; links: FooterLink[] }[] = [
   {
     title: "Courses",
     links: [
-      { label: "Course Overview", to: "/courses" },
+      { label: "Explore courses", to: "/courses" },
+      ...(learningEnabled ? [{ label: "My Courses", href: myCourses }] : []),
       { label: "Talk to a Mentor", to: "/interaction" },
     ],
   },
@@ -150,14 +152,6 @@ export function SiteFooter() {
               className="font-semibold text-primary-foreground/80 transition hover:text-white"
             >
               The Eagle Eye
-            </a>
-          </div>
-          <div className="flex gap-6">
-            <a href="#" className="hover:text-white">
-              Privacy Policy
-            </a>
-            <a href="#" className="hover:text-white">
-              Terms
             </a>
           </div>
         </div>
