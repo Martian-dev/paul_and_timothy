@@ -9,9 +9,19 @@ import { loadEnv } from "vite";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
+// Keep the upstream fixed. The website can verify /learn before advertising it.
+const learningOrigin = "https://pandtcourses.vercel.app/learn";
+
 // Vercel is the production target; Lovable builds still force their own preset.
 const nitro = {
   preset: "vercel",
+  routeRules:
+    process.env.LMS_PROXY_ENABLED === "true"
+      ? {
+          "/learn": { proxy: learningOrigin },
+          "/learn/**": { proxy: learningOrigin + "/**" },
+        }
+      : {},
   experimental: { tasks: true },
   tasks: {
     "razorpay:reconcile": {

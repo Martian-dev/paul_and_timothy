@@ -7,7 +7,15 @@ Keep `VITE_LMS_ENABLED=false` until the LMS is ready. For local integration, ins
 
 For release, compare [the website production template](.env.production.example) with the existing Vercel project settings. Keep the existing event webhook and site credentials in place. Use Node 24 and run `bun install --frozen-lockfile`, `npm test` and `bun run build`. The LMS project needs its own production template.
 
-Follow the LMS repository’s `docs/deploy.md`. Add both Vercel rewrites for `/learn` and `/learn/:path*` targeting the stable LMS host. Use the same production Clerk instance and Neon branch, with separate database roles. Confirm the course is published and the shared host serves the course page. Then set `VITE_LMS_ENABLED=true` on the website and rebuild. This enables My Courses and routes the old Bible Explosion page to the combined page. Disable and rebuild before removing the proxy.
+### Vercel release order
+
+The Vercel website uses npm. Keep both lockfiles committed. For an npm rehearsal run `npm ci`, `npm test` and `npm run build` on Node 24. The Nitro preset in `vite.config.ts` generates both external rewrites before the website catch-all. Avoid adding duplicate rules to `vercel.json`.
+
+1. Deploy the website with `LMS_PROXY_ENABLED=false` and `VITE_LMS_ENABLED=false`. Both default to off. The existing course overview stays available. Check the local production build with `node scripts/check-lms-routes.mjs off`.
+2. Confirm that `pandtcourses.vercel.app` is the final LMS project. Use the same production Clerk instance and Neon branch, with separate database roles. Keep test credentials and elevated database logins off Vercel.
+3. Set `LMS_PROXY_ENABLED=true` in the **website** Vercel environment. Leave `VITE_LMS_ENABLED=false` and redeploy. Check the generated routes locally with `LMS_PROXY_ENABLED=true npm run build` followed by `node scripts/check-lms-routes.mjs on`. On the shared host expect `/learn/logo_colored_text.webp` to return a WebP image and the unsigned `/learn/api/internal/cron/sweep` to return HTTP 401 with JSON. The website webhook stays at `/api/razorpay/webhook`.
+4. Once Bible Explosion is published, verify the course page, sign-in return and sign-out through the shared domain. Then keep the proxy on, set `VITE_LMS_ENABLED=true` and redeploy. This enables My Courses and routes the old Bible Explosion link to the combined page. Follow the LMS repository’s `docs/deploy.md` for checkout readiness.
+5. To roll back discovery, disable `VITE_LMS_ENABLED` first and rebuild. Keep the proxy running while enrolled learners or payment callbacks need it.
 
 Keep `src/components/brand-navigation.tsx` in sync with the LMS. Each app supplies its own links and session controls.
 
