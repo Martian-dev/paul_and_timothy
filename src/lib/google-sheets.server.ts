@@ -396,7 +396,7 @@ export async function prepareGoogleSheetsManualFlush() {
     WHERE status = 'failed'
     RETURNING id
   `;
-  return rows.length;
+  return Array.isArray(rows) ? rows.length : rows.rows.length;
 }
 
 export async function getGoogleSheetsSyncQueueSummary() {
