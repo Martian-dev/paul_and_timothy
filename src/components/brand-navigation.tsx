@@ -54,6 +54,50 @@ export function BrandNavigation({
   const hoverOpened = useRef(false);
   const trigger = useRef<HTMLButtonElement | null>(null);
 
+  // Leave navigation to the browser. Show feedback only for slow handoffs
+  // between the website and /learn, including clicks outside the header.
+  useEffect(() => {
+    const isLms = (path: string) => path === "/learn" || path.startsWith("/learn/");
+    let timeout: number;
+    const reset = () => {
+      window.clearTimeout(timeout);
+      document.documentElement.removeAttribute("data-pttc-loading");
+    };
+    const onClick = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        !(event.target instanceof Element)
+      )
+        return;
+      const link = event.target.closest<HTMLAnchorElement>("a[href]");
+      if (
+        !link ||
+        link.origin !== location.origin ||
+        link.hasAttribute("download") ||
+        (link.target && link.target !== "_self") ||
+        isLms(link.pathname) === isLms(location.pathname)
+      )
+        return;
+      reset();
+      document.documentElement.setAttribute("data-pttc-loading", "");
+      timeout = window.setTimeout(reset, 10000);
+    };
+    document.addEventListener("click", onClick);
+    window.addEventListener("pagehide", reset);
+    window.addEventListener("pageshow", reset);
+    return () => {
+      reset();
+      document.removeEventListener("click", onClick);
+      window.removeEventListener("pagehide", reset);
+      window.removeEventListener("pageshow", reset);
+    };
+  }, []);
+
   function close() {
     hoverOpened.current = false;
     setOpen(false);

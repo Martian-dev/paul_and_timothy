@@ -1,0 +1,25 @@
+@media (prefers-reduced-motion: no-preference) {
+  html[data-pttc-loading]::before {
+    animation: pttc-loading 2s ease-out 120ms both;
+  }
+}
+
+html[data-pttc-loading]::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10000;
+  height: 3px;
+  background: linear-gradient(90deg, #6c369e, #21baa9);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+@keyframes pttc-loading {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.9);
+  }
+}

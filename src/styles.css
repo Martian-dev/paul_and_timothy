@@ -2,6 +2,7 @@
 @source "../src";
 @import "tw-animate-css";
 @import "@clerk/ui/themes/shadcn.css";
+@import "./components/site-navigation.css";
 
 @custom-variant dark (&:is(.dark *));
 
