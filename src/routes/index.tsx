@@ -1,6 +1,6 @@
-import { courseHref } from "@/lib/learning";
+import { arrivedFromLearning, courseHref } from "@/lib/learning";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, MotionConfig, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -836,10 +836,13 @@ function Testimonials() {
 }
 
 function Home() {
+  const reducedMotion = useReducedMotion();
   return (
     <div className="min-h-screen bg-background">
       <main>
-        <Hero />
+        <MotionConfig skipAnimations={arrivedFromLearning() || !!reducedMotion}>
+          <Hero />
+        </MotionConfig>
         <AssessmentCards />
         <JourneyTimeline />
         <Audience />

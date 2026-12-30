@@ -1,8 +1,9 @@
 import { useEffect } from "react";
+import { arrivedFromLearning } from "@/lib/learning";
 
 /**
  * FirstLoadConfetti — standalone, removable celebratory confetti burst.
- * Fires once per tab, including when the learner returns from /learn.
+ * Fires once per tab. Skip the welcome when returning from /learn.
  * To remove permanently: delete this file and its usage in routes/__root.tsx.
  */
 
@@ -27,6 +28,7 @@ export function FirstLoadConfetti() {
   useEffect(() => {
     if (
       window.location.pathname !== "/" ||
+      arrivedFromLearning() ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     )
       return;
