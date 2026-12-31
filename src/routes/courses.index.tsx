@@ -34,7 +34,7 @@ const courses = [
     slug: "kingdom-shakers",
     category: "Module Two",
     desc: "Discover your calling, understand how God has designed you, and take your first real step into ministry.",
-    sessions: "10 days · 10 sessions",
+    sessions: "5 days · 9 videos · 9 quizzes",
     image: callingImg,
   },
 ];
@@ -69,13 +69,13 @@ const faqs = [
   {
     question: "How do I access a course?",
     answer: learningEnabled
-      ? "Open Bible Explosion to see the syllabus and enrollment status. Once enrolled, sign in and choose My Courses to pick up where you left off."
+      ? "Open either course to see the syllabus and enrollment status. Once enrolled, sign in and choose My Courses to pick up where you left off."
       : "Explore the module outline and talk to a mentor about joining the next course.",
   },
   {
     question: "How long does each module take?",
     answer:
-      "Bible Explosion has 15 video lessons and 10 quizzes across 10 days. Kingdom Shakers is a separate 10-day course coming soon.",
+      "Bible Explosion has 15 video lessons and 10 quizzes across 10 days. Kingdom Shakers has 9 video lessons and 9 quizzes across 5 days.",
   },
   {
     question: "Do I need previous ministry experience?",
@@ -85,13 +85,12 @@ const faqs = [
   {
     question: "Will I receive a certificate?",
     answer: learningEnabled
-      ? "For Bible Explosion, finish the required lessons, pass each quiz and submit the requested feedback. Then confirm the name to print on your certificate in My Courses."
-      : "Bible Explosion includes a certificate after you finish the required lessons, quizzes and feedback.",
+      ? "For either course, finish the required lessons, pass each quiz and submit the requested feedback. Then confirm the name to print on your certificate in My Courses."
+      : "Both courses include a certificate after you finish the required lessons, quizzes and feedback.",
   },
   {
     question: "Are the courses online?",
-    answer:
-      "Bible Explosion is an online course. You can also find in-person training under Upcoming Events.",
+    answer: "Both courses are online. You can also find in-person training under Upcoming Events.",
   },
 ];
 
@@ -130,52 +129,42 @@ function CoursesPage() {
           aria-label="Course catalog"
           className="mx-auto grid max-w-7xl scroll-mt-28 gap-7 px-6 py-12 md:grid-cols-2 md:py-16"
         >
-          {courses.map((course) => {
-            const soon = course.slug === "kingdom-shakers";
-            return (
-              <a
-                key={course.slug}
-                href={courseHref(course.slug)}
-                className="hover-lift group flex flex-col overflow-hidden rounded-3xl border border-border/60 bg-card shadow-card"
-              >
-                <div className="relative aspect-[2.2] overflow-hidden">
-                  <img
-                    src={course.image}
-                    alt=""
-                    className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  {soon && (
-                    <span className="absolute left-5 top-5 rounded-full bg-background px-4 py-2 text-[13px] font-semibold text-primary">
-                      Coming soon
-                    </span>
-                  )}
-                </div>
-                <div className="flex flex-1 flex-col p-6 sm:p-8">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] sm:text-[14px]">
-                    <span className="text-[12px] font-semibold uppercase tracking-[.18em] text-[#146c65]">
-                      {course.category}
-                    </span>
-                    <span className="inline-flex items-center gap-2 text-muted-foreground">
-                      <Clock3 className="size-4" />
-                      {course.sessions}
-                    </span>
-                  </div>
-                  <h2 className="mt-4 text-[24px] font-medium text-primary sm:text-3xl">
-                    {course.title}
-                  </h2>
-                  <p className="mt-3 flex-1 text-[16px] leading-relaxed text-muted-foreground">
-                    {course.desc}
-                  </p>
-                  <span
-                    className={`mt-7 inline-flex min-h-11 w-fit items-center gap-3 rounded-full px-6 text-[16px] font-semibold ${soon ? "border border-border text-primary" : "bg-primary text-primary-foreground"}`}
-                  >
-                    {soon ? "Preview course" : "Explore course"}
-                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+          {courses.map((course) => (
+            <a
+              key={course.slug}
+              href={courseHref(course.slug)}
+              className="hover-lift group flex flex-col overflow-hidden rounded-3xl border border-border/60 bg-card shadow-card"
+            >
+              <div className="relative aspect-[2.2] overflow-hidden">
+                <img
+                  src={course.image}
+                  alt=""
+                  className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-6 sm:p-8">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] sm:text-[14px]">
+                  <span className="text-[12px] font-semibold uppercase tracking-[.18em] text-[#146c65]">
+                    {course.category}
+                  </span>
+                  <span className="inline-flex items-center gap-2 text-muted-foreground">
+                    <Clock3 className="size-4" />
+                    {course.sessions}
                   </span>
                 </div>
-              </a>
-            );
-          })}
+                <h2 className="mt-4 text-[24px] font-medium text-primary sm:text-3xl">
+                  {course.title}
+                </h2>
+                <p className="mt-3 flex-1 text-[16px] leading-relaxed text-muted-foreground">
+                  {course.desc}
+                </p>
+                <span className="mt-7 inline-flex min-h-11 w-fit items-center gap-3 rounded-full bg-primary px-6 text-[16px] font-semibold text-primary-foreground">
+                  Explore course
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </div>
+            </a>
+          ))}
         </section>
         <section className="bg-primary px-6 py-20 text-white md:py-28">
           <div className="mx-auto max-w-7xl">
@@ -246,9 +235,9 @@ function CoursesPage() {
                 <em className="text-teal-deep not-italic">Mark the milestone.</em>
               </h2>
               <p className="mt-6 max-w-xl leading-relaxed text-muted-foreground">
-                To earn your Bible Explosion certificate, watch the lessons, pass all ten quizzes
-                and submit the requested feedback. Confirm the name you want on your certificate
-                before downloading it.
+                To earn your certificate, watch the lessons, pass every required quiz and submit the
+                requested feedback. Confirm the name you want on your certificate before downloading
+                it.
               </p>
               <ul className="mt-7 space-y-3 text-sm text-foreground/80">
                 {[
@@ -263,10 +252,10 @@ function CoursesPage() {
                 ))}
               </ul>
               <a
-                href={courseHref("bible-exposition")}
+                href="#course-catalog"
                 className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-7 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-card focus:outline-none focus:ring-2 focus:ring-ring"
               >
-                Explore Bible Explosion <ArrowRight className="h-4 w-4" />
+                Explore courses <ArrowRight className="h-4 w-4" />
               </a>
             </div>
           </div>

@@ -178,14 +178,14 @@ export const courses: Course[] = [
     slug: "kingdom-shakers",
     videoUrl: "https://youtu.be/wiy2VrrMylU",
     img: callingImg,
-    tag: "Module Two · Coming soon",
+    tag: "Module Two",
     title: "Kingdom Shakers",
     subtitle: "Knowing Your Call",
     desc: "Discover your calling, understand how God has designed you, and take your first real step into ministry.",
     summary:
       "Kingdom Shakers is a practical journey that helps you discover your God-given calling, understand your unique gifts and experiences, identify the people God has called you to reach, and take your first steps into ministry… whether in full-time ministry, the workplace, or both.\n\nIf you sense that God is stirring something, this module helps you name it, test it, and act on it.",
-    duration: "10 sessions over 10 days",
-    lessons: "10 sessions",
+    duration: "5 days · 9 videos · 9 quizzes",
+    lessons: "9 videos · 9 quizzes",
     level: "Foundational",
     gainsHeadline: "What You'll Gain",
     gains: [
@@ -197,42 +197,29 @@ export const courses: Course[] = [
       "Start where you are — practical ways to begin a prayer cell in your home, neighbourhood, workplace or sphere of influence.",
       "Begin ministering — move from discovering your calling to actively serving the people God has entrusted to you.",
     ],
-    outlineHeadline: "Ten sessions. One a day. From calling to first step.",
+    outlineHeadline: "Five days of training with a quiz after each video",
     outline: [
-      { title: "The Call from God", body: "What a calling is — and what it isn't." },
+      { title: "Day 1 · Call from God", body: "What a calling is and how to recognise it." },
       {
-        title: "Discovering Your Call",
-        body: "The signs to look for, and how to test what you're sensing.",
+        title: "Day 1 · SHAPE",
+        body: "Explore your spiritual gifts, heart, abilities, personality and experiences.",
+      },
+      { title: "Day 2 · Principles of Jesus", body: "Learn from the way Jesus served others." },
+      { title: "Day 3 · Holy Spirit", body: "Discover how the Holy Spirit helps you in ministry." },
+      {
+        title: "Day 3 · Spiritual Warfare",
+        body: "Recognise spiritual opposition and the authority you’ve been given.",
+      },
+      { title: "Day 4 · Gospel Message", body: "Understand the message you’re called to share." },
+      { title: "Day 4 · Sharing the Gospel", body: "Practise sharing the Gospel in conversation." },
+      {
+        title: "Day 5 · Prayer Fellowship",
+        body: "Start and sustain a prayer group where you live or work.",
       },
       {
-        title: "The Ministry of Jesus",
-        body: "How Jesus actually did ministry, and why it still sets the pattern.",
+        title: "Day 5 · Royal Messenger",
+        body: "Take your first steps in ministry and stay faithful to your calling.",
       },
-      {
-        title: "Jesus' Ministry Principles",
-        body: "The convictions underneath the model — and how to carry them.",
-      },
-      {
-        title: "The Holy Spirit, Our Helper",
-        body: "Ministry in your own strength, and ministry in His.",
-      },
-      {
-        title: "Spiritual Warfare",
-        body: "The opposition you will meet, and the authority you've been given.",
-      },
-      {
-        title: "The Gospel Message",
-        body: "Knowing clearly what you're carrying before you carry it.",
-      },
-      {
-        title: "Sharing the Gospel",
-        body: "How to speak it — to the person actually in front of you.",
-      },
-      {
-        title: "Prayer Fellowship",
-        body: "Starting and sustaining a prayer cell where you already are.",
-      },
-      { title: "Royal Messenger", body: "Stepping out as one sent — and staying faithful in it." },
     ],
     testimonialsHeadline: "Feedback from previous course attendees",
     testimonials: [

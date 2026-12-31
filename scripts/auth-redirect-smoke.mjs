@@ -29,6 +29,14 @@ clearPendingAuthRedirect();
 assert.equal(getPendingAuthRedirect(), undefined);
 const lesson = "/learn/courses/bible-explosion";
 assert.equal(authUrl("/sign-in", lesson), "/sign-in?redirect=%2Flearn%2Fcourses%2Fbible-explosion");
+const kingdom = "/learn/courses/kingdom-shakers";
+assert.equal(
+  authUrl("/sign-in", kingdom),
+  "/sign-in?redirect=%2Flearn%2Fcourses%2Fkingdom-shakers",
+);
+rememberAuthRedirect(kingdom);
+assert.equal(getPendingAuthRedirect(), kingdom);
+clearPendingAuthRedirect();
 rememberAuthRedirect(lesson);
 assert.equal(getPendingAuthRedirect(), lesson);
 clearPendingAuthRedirect();
@@ -117,7 +125,9 @@ for (const file of [
 
 const coursesSource = fs.readFileSync("src/routes/courses.index.tsx", "utf8");
 assert.match(coursesSource, /href=\{courseHref\(course.slug\)\}/);
-assert.match(coursesSource, /href=\{courseHref\("bible-exposition"\)\}/);
+assert.match(coursesSource, /href="#course-catalog"/);
+assert.match(coursesSource, /id="course-catalog"/);
+assert.match(coursesSource, /slug: "kingdom-shakers"/);
 const rootSource = fs.readFileSync("src/routes/__root.tsx", "utf8");
 assert.match(
   rootSource,

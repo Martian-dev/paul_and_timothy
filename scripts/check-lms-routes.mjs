@@ -19,6 +19,7 @@ for (const path of [
   "/learn",
   "/learn/",
   "/learn/courses/bible-explosion",
+  "/learn/courses/kingdom-shakers",
   "/learn/_next/static/chunks/main.js",
   "/learn/logo_colored_text.webp",
   "/learn/dashboard",

@@ -1,4 +1,4 @@
-import { bibleExplosion, courseHref, learningEnabled } from "@/lib/learning";
+import { courseHref, learningHref } from "@/lib/learning";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { useState } from "react";
@@ -22,9 +22,8 @@ const getYoutubeEmbedUrl = (url: string) => {
 
 export const Route = createFileRoute("/courses/$slug")({
   loader: ({ params }) => {
-    if (learningEnabled && ["bible-exposition", "bible-explosion"].includes(params.slug)) {
-      throw redirect({ href: bibleExplosion, reloadDocument: true });
-    }
+    const href = learningHref(params.slug);
+    if (href) throw redirect({ href, reloadDocument: true });
     const course = getCourse(params.slug);
     if (!course) throw notFound();
     return { course };

@@ -13,7 +13,7 @@ import {
 import { useEffect, useRef, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { bibleExplosion, learningEnabled } from "@/lib/learning";
+import { learningCourses, learningEnabled } from "@/lib/learning";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -131,7 +131,10 @@ function RootShell({ children }: { children: ReactNode }) {
         {learningEnabled && (
           <script type="speculationrules" data-pttc="">
             {JSON.stringify({
-              prefetch: [{ where: { href_matches: bibleExplosion }, eagerness: "moderate" }],
+              prefetch: learningCourses.map((path) => ({
+                where: { href_matches: path },
+                eagerness: "moderate",
+              })),
             })}
           </script>
         )}

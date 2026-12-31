@@ -713,10 +713,10 @@ function Courses() {
     },
     {
       img: callingImg,
-      tag: "Module Two · Coming soon",
+      tag: "Module Two",
       slug: "kingdom-shakers",
       title: "Kingdom Shakers (Knowing Your Call)",
-      desc: "Identify your calling and your gifts, discern a faithful next step, and build the spiritual rhythms to sustain it.",
+      desc: "Explore your calling and gifts through 9 video lessons and 9 quizzes across 5 days. Learn how to take your first steps in ministry.",
     },
   ];
   return (
@@ -770,7 +770,7 @@ function Courses() {
                 href={courseHref(c.slug)}
                 className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors group-hover:text-teal-deep"
               >
-                {c.slug === "kingdom-shakers" ? "Preview course" : "Explore course"}
+                Explore course
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
             </div>
