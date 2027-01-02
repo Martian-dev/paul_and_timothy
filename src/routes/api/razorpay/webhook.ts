@@ -55,7 +55,7 @@ export const Route = createFileRoute("/api/razorpay/webhook")({
         const rawBody = await readBoundedBody(request);
         if (rawBody === null) return new Response("Webhook payload too large", { status: 413 });
         const signature = request.headers.get("x-razorpay-signature");
-        const { verifyWebhookSignature } = await import("@/lib/razorpay.server");
+        const { verifyWebhookSignature, isLmsOrder } = await import("@/lib/razorpay.server");
         if (!verifyWebhookSignature(rawBody, signature)) {
           return new Response("Invalid webhook signature", { status: 400 });
         }
@@ -147,6 +147,21 @@ export const Route = createFileRoute("/api/razorpay/webhook")({
           return Response.json({ received: true });
         } catch (error) {
           const message = error instanceof Error ? error.message : "Webhook processing failed";
+          // Both webhooks receive events from the same Razorpay account. Only
+          // defer to the LMS after both website payment lookups found no match.
+          const ignore =
+            message === "WEBHOOK_UNKNOWN_ORDER" &&
+            (await isLmsOrder({ payment, order: event.payload?.order?.entity, refund }).catch(
+              () => false, // An inconclusive provider lookup must still trigger a retry.
+            ));
+          if (ignore) {
+            await sql`
+              UPDATE razorpay_webhook_events
+              SET status = 'ignored', processing_error = 'LMS_ORDER', processed_at = NOW()
+              WHERE razorpay_event_id = ${eventId}
+            `;
+            return Response.json({ received: true, ignored: true });
+          }
           await sql`
             UPDATE razorpay_webhook_events
             SET status = 'failed', processing_error = ${message.slice(0, 500)}

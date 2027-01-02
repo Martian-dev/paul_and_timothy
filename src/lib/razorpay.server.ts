@@ -132,8 +132,50 @@ export async function createRazorpayOrder(input: {
   });
 }
 
-export async function fetchRazorpayPayment(paymentId: string) {
-  return razorpayRequest<RazorpayPayment>(`/payments/${encodeURIComponent(paymentId)}`);
+export async function fetchRazorpayPayment(paymentId: string, signal?: AbortSignal) {
+  return razorpayRequest<RazorpayPayment>(`/payments/${encodeURIComponent(paymentId)}`, { signal });
+}
+
+function hasLmsTag(entity?: Record<string, unknown>) {
+  const notes = entity?.notes;
+  return typeof notes === "object" && notes !== null && "app" in notes && notes.app === "pttc_lms";
+}
+
+/** Only for verified deliveries with no matching event or partnership attempt. */
+export async function isLmsOrder({
+  payment,
+  order,
+  refund,
+}: {
+  payment?: Record<string, unknown>;
+  order?: Record<string, unknown>;
+  refund?: Record<string, unknown>;
+}) {
+  let orderId = payment?.order_id;
+  if (payment?.id && refund?.payment_id && payment.id !== refund.payment_id) return false;
+  if (typeof orderId === "string" && orderId) {
+    if (order?.id && order.id !== orderId) return false;
+    if (typeof order?.receipt === "string" && order.receipt) {
+      return order.receipt.startsWith("lms_");
+    }
+    if (hasLmsTag(order) || hasLmsTag(payment)) return true;
+  }
+
+  // Some deliveries omit notes, and a refund may only identify the payment.
+  // Share one short deadline across both reads to leave time for the response.
+  const signal = AbortSignal.timeout(2000);
+  if (!orderId) {
+    const paymentId = payment?.id ?? refund?.payment_id;
+    if (typeof paymentId !== "string" || !paymentId) return false;
+    const original = await fetchRazorpayPayment(paymentId, signal);
+    if (original.id !== paymentId) return false;
+    orderId = original.order_id;
+  }
+  if (typeof orderId !== "string" || !orderId) return false;
+  const original = await razorpayRequest<RazorpayOrder>(`/orders/${encodeURIComponent(orderId)}`, {
+    signal,
+  });
+  return original.id === orderId && original.receipt?.startsWith("lms_") === true;
 }
 
 export async function fetchRazorpayOrderPayments(orderId: string) {
