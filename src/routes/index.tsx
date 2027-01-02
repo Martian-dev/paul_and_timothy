@@ -716,7 +716,7 @@ function Courses() {
       tag: "Module Two",
       slug: "kingdom-shakers",
       title: "Kingdom Shakers (Knowing Your Call)",
-      desc: "Explore your calling and gifts through 9 video lessons and 9 quizzes across 5 days. Learn how to take your first steps in ministry.",
+      desc: "Explore your calling and gifts through 9 video lessons and 9 quizzes across 9 days. Learn how to take your first steps in ministry.",
     },
   ];
   return (

@@ -184,7 +184,7 @@ export const courses: Course[] = [
     desc: "Discover your calling, understand how God has designed you, and take your first real step into ministry.",
     summary:
       "Kingdom Shakers is a practical journey that helps you discover your God-given calling, understand your unique gifts and experiences, identify the people God has called you to reach, and take your first steps into ministry… whether in full-time ministry, the workplace, or both.\n\nIf you sense that God is stirring something, this module helps you name it, test it, and act on it.",
-    duration: "5 days · 9 videos · 9 quizzes",
+    duration: "9 days · 9 videos · 9 quizzes",
     lessons: "9 videos · 9 quizzes",
     level: "Foundational",
     gainsHeadline: "What You'll Gain",
@@ -197,27 +197,30 @@ export const courses: Course[] = [
       "Start where you are — practical ways to begin a prayer cell in your home, neighbourhood, workplace or sphere of influence.",
       "Begin ministering — move from discovering your calling to actively serving the people God has entrusted to you.",
     ],
-    outlineHeadline: "Five days of training with a quiz after each video",
+    outlineHeadline: "Nine days of training with a quiz after each video",
     outline: [
       { title: "Day 1 · Call from God", body: "What a calling is and how to recognise it." },
       {
-        title: "Day 1 · SHAPE",
+        title: "Day 2 · Identify your Call & Gifts (Shape)",
         body: "Explore your spiritual gifts, heart, abilities, personality and experiences.",
       },
-      { title: "Day 2 · Principles of Jesus", body: "Learn from the way Jesus served others." },
-      { title: "Day 3 · Holy Spirit", body: "Discover how the Holy Spirit helps you in ministry." },
       {
-        title: "Day 3 · Spiritual Warfare",
+        title: "Day 3 · Ministry led by the Holy Spirit",
+        body: "Discover how the Holy Spirit helps you in ministry.",
+      },
+      { title: "Day 4 · Principles of Jesus", body: "Learn from the way Jesus served others." },
+      {
+        title: "Day 5 · Spiritual Warfare",
         body: "Recognise spiritual opposition and the authority you’ve been given.",
       },
-      { title: "Day 4 · Gospel Message", body: "Understand the message you’re called to share." },
-      { title: "Day 4 · Sharing the Gospel", body: "Practise sharing the Gospel in conversation." },
+      { title: "Day 6 · Gospel Message", body: "Understand the message you’re called to share." },
+      { title: "Day 7 · Sharing the Gospel", body: "Practise sharing the Gospel in conversation." },
       {
-        title: "Day 5 · Prayer Fellowship",
+        title: "Day 8 · How to start a prayer fellowship?",
         body: "Start and sustain a prayer group where you live or work.",
       },
       {
-        title: "Day 5 · Royal Messenger",
+        title: "Day 9 · Royal Messenger",
         body: "Take your first steps in ministry and stay faithful to your calling.",
       },
     ],

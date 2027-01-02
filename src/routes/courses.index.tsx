@@ -34,7 +34,7 @@ const courses = [
     slug: "kingdom-shakers",
     category: "Module Two",
     desc: "Discover your calling, understand how God has designed you, and take your first real step into ministry.",
-    sessions: "5 days · 9 videos · 9 quizzes",
+    sessions: "9 days · 9 videos · 9 quizzes",
     image: callingImg,
   },
 ];
@@ -75,7 +75,7 @@ const faqs = [
   {
     question: "How long does each module take?",
     answer:
-      "Bible Explosion has 15 video lessons and 10 quizzes across 10 days. Kingdom Shakers has 9 video lessons and 9 quizzes across 5 days.",
+      "Bible Explosion has 15 video lessons and 10 quizzes across 10 days. Kingdom Shakers has 9 video lessons and 9 quizzes across 9 days.",
   },
   {
     question: "Do I need previous ministry experience?",
