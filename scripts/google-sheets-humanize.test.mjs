@@ -23,20 +23,22 @@ assert.doesNotMatch(
   /json|_|slug/i,
 );
 
-assert.equal(
-  formatEventQuestionnaireForSheet("alethia", {
-    participatedInAlethiaTraining: "yes",
-    involvedInYouthMinistry: "wants_to",
-    churchNameArea: "Grace Church, Chennai",
-    youthMinistryQuestions: "How can our youth leaders join?",
-  }),
-  [
-    "Attended Alethia training before: Yes",
-    "Involved in youth ministry: Not yet, but wants to",
-    "Church name and area: Grace Church, Chennai",
-    "Questions about youth ministry: How can our youth leaders join?",
-  ].join("\n"),
-);
+for (const slug of ["alethia", "aletheia-2027-01"]) {
+  assert.equal(
+    formatEventQuestionnaireForSheet(slug, {
+      participatedInAlethiaTraining: "yes",
+      involvedInYouthMinistry: "wants_to",
+      churchNameArea: "Grace Church, Chennai",
+      youthMinistryQuestions: "How can our youth leaders join?",
+    }),
+    [
+      "Attended Alethia training before: Yes",
+      "Involved in youth ministry: Not yet, but wants to",
+      "Church name and area: Grace Church, Chennai",
+      "Questions about youth ministry: How can our youth leaders join?",
+    ].join("\n"),
+  );
+}
 
 assert.equal(formatEventQuestionnaireForSheet("conference", {}), "No questionnaire required");
 assert.equal(formatCountryForSheet("in"), "India");

@@ -55,15 +55,12 @@ ADMIN_CLERK_USER_IDS=user_...[,user_...]
 refund operation. Keep it limited to trusted operations accounts; it is not a
 browser role or a value supplied by the customer.
 
-The Aletheia migration intentionally seeds `amount_minor = 0` as a safe
-placeholder. Before accepting payments, update the event with the real price
-in the smallest currency unit and confirm the currency, for example:
-
-```sql
-UPDATE events
-SET amount_minor = 150000, currency = 'INR', payment_required = TRUE
-WHERE slug = 'alethia';
-```
+Migration 008 closes November registration and opens Aletheia for January 21–27,
+2027, from 7 to 9 PM IST on Zoom. The fee is ₹750 (75,000 paise). Apply it
+before deploying the new registration link, `/register?event=aletheia-2027-01`.
+Use a new event slug for each session so repeat attendees can register and old
+receipts keep their dates and prices. Update `src/data/aletheia.ts` alongside
+the migration. Keep earlier codes in the questionnaire mapping for Sheets.
 
 Configure Razorpay Dashboard automatic capture and subscribe the live and test
 webhook endpoints separately. The webhook endpoint is:

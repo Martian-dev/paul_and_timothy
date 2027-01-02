@@ -1,3 +1,4 @@
+import { hasAletheiaQuestionnaire } from "@/data/aletheia";
 import { createServerFn } from "@tanstack/react-start";
 import { auth, clerkClient } from "@clerk/tanstack-react-start/server";
 import { z } from "zod";
@@ -22,11 +23,11 @@ const registrationDraftSchema = z
     additionalQuestions: alethiaQuestionsSchema.optional(),
   })
   .superRefine((data, context) => {
-    if (data.eventSlug === "alethia" && !data.additionalQuestions) {
+    if (hasAletheiaQuestionnaire(data.eventSlug) && !data.additionalQuestions) {
       context.addIssue({
         code: z.ZodIssueCode.custom,
         path: ["additionalQuestions"],
-        message: "Complete the Alethia questionnaire",
+        message: "Complete the Aletheia questionnaire",
       });
     }
   });
@@ -274,8 +275,9 @@ export const saveRegistrationDraft = createServerFn({ method: "POST" })
       throw new Error("REGISTRATION_ALREADY_PAID");
     }
 
-    const additionalQuestions =
-      data.eventSlug === "alethia" ? (data.additionalQuestions ?? {}) : {};
+    const additionalQuestions = hasAletheiaQuestionnaire(data.eventSlug)
+      ? (data.additionalQuestions ?? {})
+      : {};
     const registrationStatus = event.payment_required === true ? "draft" : "registered";
     const paymentStatus = event.payment_required === true ? "pending" : "not_required";
     const rows = (await sql`

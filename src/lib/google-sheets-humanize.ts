@@ -1,3 +1,4 @@
+import { hasAletheiaQuestionnaire } from "../data/aletheia.ts";
 import {
   APEST_FINAL_QUESTION,
   APEST_MAX_SCORE,
@@ -51,7 +52,7 @@ function readableText(value: unknown) {
 }
 
 export function formatEventQuestionnaireForSheet(eventSlug: unknown, value: unknown) {
-  if (eventSlug !== "alethia") return "No questionnaire required";
+  if (!hasAletheiaQuestionnaire(eventSlug)) return "No questionnaire required";
   const answers = value && typeof value === "object" ? (value as Record<string, unknown>) : {};
   return [
     `Attended Alethia training before: ${readableChoice(answers.participatedInAlethiaTraining)}`,
