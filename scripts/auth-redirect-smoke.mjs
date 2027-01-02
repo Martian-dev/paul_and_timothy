@@ -27,6 +27,10 @@ assert.equal(getPendingAuthRedirect(), undefined);
 rememberAuthRedirect("/register?event=alethia");
 clearPendingAuthRedirect();
 assert.equal(getPendingAuthRedirect(), undefined);
+assert.equal(
+  authUrl("/sign-in", "/register?event=aletheia-2027-01"),
+  "/sign-in?redirect=%2Fregister%3Fevent%3Daletheia-2027-01",
+);
 const lesson = "/learn/courses/bible-explosion";
 assert.equal(authUrl("/sign-in", lesson), "/sign-in?redirect=%2Flearn%2Fcourses%2Fbible-explosion");
 const kingdom = "/learn/courses/kingdom-shakers";

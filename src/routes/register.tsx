@@ -1,3 +1,4 @@
+import { aletheia, hasAletheiaQuestionnaire } from "@/data/aletheia";
 import { createFileRoute, Link, redirect, useRouter } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { auth } from "@clerk/tanstack-react-start/server";
@@ -68,8 +69,8 @@ const requireRegistrationAuth = createServerFn({ method: "GET" })
 
 // Events open for registration. Add future events here — linking to
 // /register?event=<slug> pre-selects that event directly.
-const REGISTRABLE_EVENTS = [
-  { slug: "alethia", label: "Alethia — Online Training (November 7–14)" },
+const REGISTRABLE_EVENTS: Array<{ slug: string; label: string }> = [
+  { slug: aletheia.slug, label: `Aletheia — ${aletheia.dates}` },
 ];
 
 export const Route = createFileRoute("/register")({
@@ -160,6 +161,7 @@ function RegisterPage() {
   const paymentFailureObserved = useRef(false);
   const payableAmountMinor = paymentOrder?.amountMinor ?? eventDetails?.amountMinor;
   const payableCurrency = paymentOrder?.currency ?? eventDetails?.currency;
+  const receiptNumber = registration?.receiptNumber ?? paymentOrder?.receipt;
 
   useEffect(() => {
     if (!isUserLoaded) return;
@@ -268,11 +270,11 @@ function RegisterPage() {
     try {
       const result = await saveRegistrationDraft({
         data: {
-          eventSlug: selectedEventSlug || "alethia",
+          eventSlug: selectedEventSlug,
           fullName,
           phone,
           additionalQuestions:
-            selectedEventSlug === "alethia" &&
+            hasAletheiaQuestionnaire(selectedEventSlug) &&
             participatedInAlethiaTraining !== "" &&
             involvedInYouthMinistry !== ""
               ? {
@@ -565,8 +567,10 @@ function RegisterPage() {
                   Registration Successful!
                 </h2>
                 <p className="text-muted-foreground text-lg mb-8">
-                  Your payment has been captured and your place is confirmed.
-                  {paymentOrder?.receipt ? ` Receipt: ${paymentOrder.receipt}` : ""}
+                  {eventDetails?.slug === aletheia.slug
+                    ? `Your place at Aletheia is confirmed for ${aletheia.dates}, ${aletheia.schedule}.`
+                    : "Your place is confirmed."}
+                  {receiptNumber ? ` Receipt: ${receiptNumber}` : ""}
                 </p>
                 <Link
                   to="/account"
@@ -647,7 +651,9 @@ function RegisterPage() {
                   {alreadyRegistered ? "Update your registration" : "Event Registration"}
                 </h1>
                 <p className="text-muted-foreground mb-8">
-                  Fill out the form below to secure your spot for our upcoming gatherings.
+                  {selectedEventSlug === aletheia.slug
+                    ? `Aletheia · ${aletheia.dates} · ${aletheia.schedule} · ${aletheia.fee}`
+                    : "Complete the form to continue to payment."}
                 </p>
 
                 <form onSubmit={handleSubmit} className="space-y-6">
@@ -734,15 +740,15 @@ function RegisterPage() {
                     </select>
                   </div>
 
-                  {selectedEventSlug === "alethia" && (
+                  {hasAletheiaQuestionnaire(selectedEventSlug) && (
                     <fieldset className="space-y-6 border-t border-border/60 pt-6">
                       <legend className="mb-1 font-serif text-xl font-bold text-primary">
-                        Alethia Questionnaire
+                        Aletheia Questionnaire
                       </legend>
 
                       <div>
                         <p className="mb-3 text-sm font-semibold leading-6 text-primary">
-                          Have you participated in Alethia training before? | நீங்கள் இதற்கு முன்பு
+                          Have you participated in Aletheia training before? | நீங்கள் இதற்கு முன்பு
                           அலீத்தியா பயிற்சியில் கலந்து கொண்டிருக்கிறீர்களா?{" "}
                           <span aria-hidden="true">*</span>
                         </p>

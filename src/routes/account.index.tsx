@@ -1,3 +1,4 @@
+import { aletheia } from "@/data/aletheia";
 import { learningEnabled, myCourses } from "@/lib/learning";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SignOutButton, UserProfile, useUser } from "@clerk/tanstack-react-start";
@@ -127,9 +128,11 @@ function AccountPage() {
                           {item.eventTitle}
                         </h3>
                         <p className="mt-2 text-sm text-muted-foreground">
-                          {item.startsAt
-                            ? new Date(item.startsAt).toLocaleDateString()
-                            : "Date to be announced"}
+                          {item.eventSlug === aletheia.slug
+                            ? aletheia.dates
+                            : item.startsAt
+                              ? new Date(item.startsAt).toLocaleDateString()
+                              : "Date to be announced"}
                         </p>
                       </div>
                       <p className="text-xl font-bold text-primary">

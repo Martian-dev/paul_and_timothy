@@ -1,3 +1,4 @@
+import { aletheia } from "@/data/aletheia";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Download } from "lucide-react";
 import { getReceiptDetails } from "@/lib/registrations";
@@ -79,9 +80,11 @@ function ReceiptPage() {
             </p>
             <p className="mt-2 font-serif text-2xl font-bold text-primary">{receipt.eventTitle}</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              {receipt.startsAt
-                ? new Date(receipt.startsAt).toLocaleDateString()
-                : "Date to be announced"}
+              {receipt.eventSlug === aletheia.slug
+                ? aletheia.dates
+                : receipt.startsAt
+                  ? new Date(receipt.startsAt).toLocaleDateString()
+                  : "Date to be announced"}
             </p>
             <div className="mt-6 flex items-center justify-between text-lg">
               <span className="font-semibold text-primary">Total paid</span>

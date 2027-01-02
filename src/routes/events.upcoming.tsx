@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { aletheia } from "@/data/aletheia";
 import { timeline } from "@/data/events";
 import { TestimonialVideoGrid } from "@/components/TestimonialVideos";
 
@@ -11,7 +12,6 @@ import poster1 from "@/assets/Alethia poster/Alethia_training_topics.jpeg";
 import poster2 from "@/assets/Alethia poster/Alethia_training_topics_tamil.jpeg";
 import poster3 from "@/assets/Alethia poster/Alethia_who_can_participate_landscape.jpeg";
 import poster4 from "@/assets/Alethia poster/Alethia_who_can_participate_landscape_tamil.jpeg";
-import poster5 from "@/assets/Alethia poster/Alethia_who_can_participate_portrait.jpeg";
 
 export const Route = createFileRoute("/events/upcoming")({
   head: () => ({
@@ -31,14 +31,19 @@ const fadeUp = {
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.2, 0.8, 0.2, 1] as const } },
 };
 
-const allPosters = [poster3, poster4, poster1, poster2];
+const allPosters = [
+  { src: poster3, alt: "Aletheia conference and registration details in English" },
+  { src: poster4, alt: "Aletheia conference and registration details in Tamil" },
+  { src: poster1, alt: "Aletheia training topics in English" },
+  { src: poster2, alt: "Aletheia training topics in Tamil" },
+];
 
 function ThumbnailCard({
   images,
   defaultIndex,
   onClick,
 }: {
-  images: string[];
+  images: typeof allPosters;
   defaultIndex: number;
   onClick: (index: number) => void;
 }) {
@@ -69,8 +74,8 @@ function ThumbnailCard({
       <AnimatePresence initial={false}>
         <motion.img
           key={currentIndex}
-          src={images[currentIndex]}
-          alt="Related Slide"
+          src={images[currentIndex].src}
+          alt={images[currentIndex].alt}
           className="absolute inset-0 w-full h-full object-cover"
           initial={{ x: "100%" }}
           animate={{ x: 0 }}
@@ -83,7 +88,7 @@ function ThumbnailCard({
 }
 
 function PosterSection() {
-  const [mainPosterIndex, setMainPosterIndex] = useState(0); // start with poster3 (index 0)
+  const [mainPosterIndex, setMainPosterIndex] = useState(0);
   const [modalPosterIndex, setModalPosterIndex] = useState<number | null>(null);
 
   useEffect(() => {
@@ -152,8 +157,8 @@ function PosterSection() {
             <AnimatePresence initial={false}>
               <motion.img
                 key={mainPosterIndex}
-                src={allPosters[mainPosterIndex]}
-                alt="Aletheia Training Conference"
+                src={allPosters[mainPosterIndex].src}
+                alt={allPosters[mainPosterIndex].alt}
                 className="absolute inset-0 w-full h-full object-contain block"
                 initial={{ x: "100%" }}
                 animate={{ x: 0 }}
@@ -185,18 +190,19 @@ function PosterSection() {
 
           {/* DETAILS SECTION */}
           <div className="mt-8 max-w-3xl">
-            <p className="text-lg font-bold text-primary">
-              Nov 7-14 <span className="mx-2 text-muted-foreground font-normal">·</span> Online{" "}
-              <span className="mx-2 text-muted-foreground font-normal">·</span> Eight-day
-            </p>
+            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-lg font-bold text-primary md:justify-start">
+              <li>{aletheia.dates}</li>
+              <li>{aletheia.schedule}</li>
+              <li>Registration {aletheia.fee}</li>
+            </ul>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-              Training for Youth Leaders, Teachers & Counsellors. Walk away with practical tools to
-              reach and disciple the next generation.
+              Seven days of online training for youth leaders, teachers and counsellors. Walk away
+              with practical tools to reach and disciple the next generation.
             </p>
             <div className="mt-8">
               <Link
                 to="/register"
-                search={{ event: "alethia" }}
+                search={{ event: aletheia.slug }}
                 className="inline-flex items-center justify-center rounded-sm bg-primary px-10 py-3.5 text-base md:text-lg font-bold text-primary-foreground hover:bg-primary/90 transition-colors uppercase tracking-wider shadow-md hover:shadow-lg"
               >
                 Register Now
@@ -270,8 +276,8 @@ function PosterSection() {
                 <AnimatePresence initial={false}>
                   <motion.img
                     key={modalPosterIndex}
-                    src={allPosters[modalPosterIndex]}
-                    alt="Enlarged Slide"
+                    src={allPosters[modalPosterIndex].src}
+                    alt={allPosters[modalPosterIndex].alt}
                     className="w-full h-full max-h-[85vh] object-contain rounded-lg shadow-2xl absolute inset-0 m-auto"
                     initial={{ x: "100%" }}
                     animate={{ x: 0 }}
@@ -345,7 +351,7 @@ function Speakers() {
         <div className="mt-12 flex justify-center">
           <Link
             to="/register"
-            search={{ event: "alethia" }}
+            search={{ event: aletheia.slug }}
             className="inline-flex items-center justify-center rounded-full bg-primary px-10 py-4 text-base md:text-lg font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 shadow-md"
           >
             Register now
@@ -395,7 +401,7 @@ function Timeline() {
             What's coming, month by month.
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            A quick look at what's on the calendar. Registration opens closer to each date.
+            A quick look at what's on the calendar. Registration is open for Aletheia.
           </p>
         </motion.div>
         <div className="relative mx-auto mt-14 max-w-3xl">

@@ -1,3 +1,4 @@
+import { aletheia } from "./aletheia";
 import conferenceImg from "@/assets/event-conference.jpg";
 import prayerImg from "@/assets/event-prayer.jpg";
 import youthImg from "@/assets/event-youth.jpg";
@@ -178,9 +179,14 @@ export const events: EventItem[] = [
 ];
 
 export const timeline = [
-  { month: "September 14–15", title: "Mumbai", detail: "14th: Women's meeting (morning) & Wedlock — pre-marital seminar (evening). 15th: Mumbai volunteers meet." },
+  { month: aletheia.dates, title: "Aletheia", detail: `${aletheia.schedule} · ${aletheia.fee}` },
+  {
+    month: "September 14–15",
+    title: "Mumbai",
+    detail:
+      "14th: Women's meeting (morning) & Wedlock — pre-marital seminar (evening). 15th: Mumbai volunteers meet.",
+  },
   { month: "October 1–4", title: "Joyful Family Camp — Season 5", detail: "Yelagiri." },
   { month: "October 19–20", title: "Couples Camp", detail: "Ooty." },
-  { month: "November 7–14", title: "Alethia", detail: "Online training." },
   { month: "November 20–29", title: "Mission Trip", detail: "Bihar." },
 ];
